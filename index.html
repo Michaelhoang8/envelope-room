@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Envelope Room</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/">envelope room</a><span>Files, folded into confidence.</span
+      ><button id="clear">Clear workspace</button>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Applied cryptography · local file workbench</p>
+        <h1>A little privacy.<br />A verifiable seal.</h1>
+        <p>
+          Encrypt a file in your browser. Recover it only after its
+          authentication tag passes. Your file and passphrase stay in this local
+          page.
+        </p>
+      </section>
+      <div class="tabs" role="group" aria-label="Operation">
+        <button id="seal-mode" aria-pressed="true">01 · Seal a file</button
+        ><button id="open-mode" aria-pressed="false">
+          02 · Open an envelope
+        </button>
+      </div>
+      <div class="workspace">
+        <section class="form">
+          <div class="file-card">
+            <p class="eyebrow" id="file-label">Choose the contents</p>
+            <h2 id="filename">No file selected</h2>
+            <p id="filesize">Up to 8 MiB · any file type</p>
+            <div>
+              <button id="choose">Choose file</button
+              ><button id="example">Use fictional example</button
+              ><input id="file" type="file" hidden />
+            </div>
+          </div>
+          <form id="operation">
+            <label
+              >Passphrase<input
+                id="password"
+                type="password"
+                autocomplete="new-password"
+                maxlength="1024"
+                required /></label
+            ><label id="confirmation-label"
+              >Repeat passphrase<input
+                id="confirmation"
+                type="password"
+                autocomplete="new-password"
+                maxlength="1024"
+                required
+            /></label>
+            <p id="password-note">
+              Use a long, unique passphrase. At least 12 characters; spaces are
+              preserved.
+            </p>
+            <button id="execute" type="submit" disabled>Seal this file</button>
+          </form>
+          <p id="message" role="status">
+            Choose a file or load the fictional example.
+          </p>
+        </section>
+        <aside>
+          <div class="envelope-art" aria-hidden="true">
+            <div class="flap"></div>
+            <span>ER / 01</span>
+          </div>
+          <p class="eyebrow">The envelope</p>
+          <div id="metadata">
+            <p>
+              Authenticated encryption with AES-256-GCM.<br />A fresh salt and
+              nonce for every seal.
+            </p>
+          </div>
+          <div class="downloads">
+            <button id="download" disabled>Download result</button
+            ><button id="recover" hidden>
+              Test recovery with this envelope</button
+            ><button id="report" disabled>Export envelope report</button>
+          </div>
+        </aside>
+      </div>
+      <details>
+        <summary>What is protected?</summary>
+        <p>
+          The file bytes and the complete format header are authenticated.
+          Altering the salt, nonce, payload, or tag causes recovery to fail. The
+          format version, work factor, salt, nonce, and file length remain
+          visible. Original filenames are not stored; envelopes download as
+          <code>sealed.envr</code> and recovered bytes as
+          <code>recovered.bin</code>. Rename the recovered file to its original
+          extension.
+        </p>
+        <p>
+          PBKDF2-HMAC-SHA-256 runs 600,000 iterations to derive a
+          non-extractable AES key. Passphrases are encoded as exact UTF-8
+          without trimming or normalization. A short minimum length is not a
+          guarantee of resistance to guessing. There is no password recovery or
+          identity verification.
+        </p>
+      </details>
+      <details>
+        <summary>Local means local</summary>
+        <p>
+          The page has no network upload route, external scripts, telemetry, or
+          automatic persistence. A loopback Python server serves only static
+          assets. Downloaded plaintext remains a normal unencrypted file on your
+          computer. Clearing this workspace drops references and overwrites held
+          byte buffers where possible; JavaScript cannot guarantee erasure of
+          strings, browser copies, or downloaded files.
+        </p>
+        <p>
+          This is a portfolio implementation using the browser's cryptographic
+          primitives, not an independently audited storage product. It does not
+          protect an already compromised device, untrusted page code, clipboard
+          contents, or weak passphrases. Keep the passphrase separate from the
+          encrypted file.
+        </p>
+      </details>
+    </main>
+    <footer>Authentication before disclosure.</footer>
+  </body>
+</html>
