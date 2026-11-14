@@ -12,6 +12,8 @@ python run.py --port 8000
 
 Open http://127.0.0.1:8000 in a modern browser. Python 3.10+ serves only static assets. Cryptography runs in a module worker in the browser's secure localhost context. No packages, remote APIs, uploads, analytics, or automatic persistence are used. Node 22+ runs the tests.
 
+The file form sits beside an envelope preview and explicit authentication status. A seal appears only after encryption succeeds; the flap opens only after authenticated recovery. Processing uses a restrained shadow pulse. Reduced-motion preferences disable transitions and animation. Header inspection remains visibly unverified.
+
 ## Use
 
 Choose a file of up to 8 MiB, or load the fictional example. Enter a long unique passphrase twice, then seal it. Save `sealed.envr`; retain the passphrase separately. **Test recovery with this envelope** moves the generated envelope into recovery mode. Enter the same passphrase to authenticate and download `recovered.bin`, then rename it to the original extension.
@@ -22,15 +24,15 @@ Passphrase fields are cleared after an operation starts. Changing the input, mod
 
 ## Envelope format
 
-| Offset | Bytes | Meaning |
-| --- | --- | --- |
-| 0 | 8 | ASCII magic/version `ENVROOM1` |
-| 8 | 4 | Big-endian PBKDF2 iteration count, exactly 600,000 |
-| 12 | 16 | Fresh cryptographically random salt |
-| 28 | 12 | Fresh cryptographically random GCM nonce |
-| 40 | 4 | Big-endian plaintext byte length |
-| 44 | N | Ciphertext |
-| 44 + N | 16 | GCM authentication tag |
+| Offset | Bytes | Meaning                                            |
+| ------ | ----- | -------------------------------------------------- |
+| 0      | 8     | ASCII magic/version `ENVROOM1`                     |
+| 8      | 4     | Big-endian PBKDF2 iteration count, exactly 600,000 |
+| 12     | 16    | Fresh cryptographically random salt                |
+| 28     | 12    | Fresh cryptographically random GCM nonce           |
+| 40     | 4     | Big-endian plaintext byte length                   |
+| 44     | N     | Ciphertext                                         |
+| 44 + N | 16    | GCM authentication tag                             |
 
 The complete 44-byte header is authenticated as GCM additional data. The format overhead is 60 bytes. AES keys are 256 bits and non-extractable; the GCM tag is 128 bits. `crypto.getRandomValues` generates salt and nonce independently for every seal. The key is derived from exact UTF-8 passphrase bytes with PBKDF2-HMAC-SHA-256.
 
@@ -56,7 +58,7 @@ python -m unittest discover -s tests -v
 
 Eight JavaScript tests cover empty/all-byte/Unicode files, the full 8 MiB boundary, fresh randomness, exact UTF-8 passphrases, malformed formats, wrong passwords, and bit flips in salt, nonce, ciphertext, and tag. Independent Node `createCipheriv`/`createDecipheriv` plus `pbkdf2Sync` verify interoperability in both directions with the WebCrypto format. A Python test checks static asset isolation and Host handling. CI covers Node 22/24 on Linux and Node 24 on Windows.
 
-Browser checks cover confirmation mismatch, successful sealing, wrong-password rejection, recovery, actual file re-import, a tampered downloaded envelope, stale-output invalidation, and clearing. The downloaded fictional file was verified byte-for-byte (73 bytes), together with the 44-byte header, 16-byte tag, and report digest.
+Browser checks cover confirmation mismatch, successful sealing, wrong-password rejection, recovery, actual file re-import, a tampered downloaded envelope, stale-output invalidation, and clearing. The refreshed browser check verified the plain sample record byte-for-byte after recovery (57 bytes). Earlier verification also checked the 44-byte header, 16-byte tag, and report digest.
 
 ## References
 

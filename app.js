@@ -58,6 +58,22 @@ function showMetadata(data) {
   }
 }
 function sync() {
+  const art = document.querySelector(".envelope-art");
+  art.classList.toggle("sealed", !!metadata?.authenticated && mode === "seal");
+  art.classList.toggle("opened", !!metadata?.authenticated && mode === "open");
+  art.classList.toggle("working", busy);
+  $("seal-state").textContent = busy
+    ? "Processing locally"
+    : metadata?.authenticated
+      ? mode === "seal"
+        ? "Envelope sealed"
+        : "Authentication verified"
+      : input
+        ? mode === "seal"
+          ? "Ready to seal"
+          : "Header unverified"
+        : "No file selected";
+  $("seal-state").classList.toggle("verified", !!metadata?.authenticated);
   for (const id of [
     "seal-mode",
     "open-mode",
@@ -147,9 +163,9 @@ $("choose").onclick = () => $("file").click();
 $("example").onclick = () =>
   load(
     new TextEncoder().encode(
-      "Envelope Room — fictional field notes.\nA quiet place for a small file.\n",
+      "Envelope Room sample\nRecord: DEMO-2048\nStatus: test data\n",
     ),
-    "fictional-notes.txt",
+    "sample-record.txt",
   );
 $("file").onchange = async () => {
   const file = $("file").files[0];

@@ -9,24 +9,13 @@
   </head>
   <body>
     <header>
-      <a href="/">envelope room</a><span>Files, folded into confidence.</span
-      ><button id="clear">Clear workspace</button>
+      <h1>Envelope Room</h1>
+      <button id="clear">Clear workspace</button>
     </header>
     <main>
-      <section class="intro">
-        <p class="eyebrow">Applied cryptography · local file workbench</p>
-        <h1>A little privacy.<br />A verifiable seal.</h1>
-        <p>
-          Encrypt a file in your browser. Recover it only after its
-          authentication tag passes. Your file and passphrase stay in this local
-          page.
-        </p>
-      </section>
       <div class="tabs" role="group" aria-label="Operation">
-        <button id="seal-mode" aria-pressed="true">01 · Seal a file</button
-        ><button id="open-mode" aria-pressed="false">
-          02 · Open an envelope
-        </button>
+        <button id="seal-mode" aria-pressed="true">Seal a file</button
+        ><button id="open-mode" aria-pressed="false">Open an envelope</button>
       </div>
       <div class="workspace">
         <section class="form">
@@ -36,7 +25,7 @@
             <p id="filesize">Up to 8 MiB · any file type</p>
             <div>
               <button id="choose">Choose file</button
-              ><button id="example">Use fictional example</button
+              ><button id="example">Use sample file</button
               ><input id="file" type="file" hidden />
             </div>
           </div>
@@ -67,11 +56,16 @@
           </p>
         </section>
         <aside>
-          <div class="envelope-art" aria-hidden="true">
-            <div class="flap"></div>
-            <span>ER / 01</span>
+          <div class="artifact-stage" aria-hidden="true">
+            <div class="envelope-art">
+              <div class="paper"></div>
+              <div class="face"></div>
+              <div class="flap"></div>
+              <span>ENVROOM1</span><i class="seal-mark"></i>
+            </div>
           </div>
-          <p class="eyebrow">The envelope</p>
+          <p id="seal-state" role="status">No file selected</p>
+          <p class="eyebrow">Envelope details</p>
           <div id="metadata">
             <p>
               Authenticated encryption with AES-256-GCM.<br />A fresh salt and
@@ -124,6 +118,5 @@
         </p>
       </details>
     </main>
-    <footer>Authentication before disclosure.</footer>
   </body>
 </html>
