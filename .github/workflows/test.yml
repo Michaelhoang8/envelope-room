@@ -1,10 +1,13 @@
-name: Tests
+name: Preserved browser-envelope tests
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: legacy
     timeout-minutes: 5
     strategy:
       fail-fast: false

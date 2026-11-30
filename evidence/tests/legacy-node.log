@@ -1,0 +1,16 @@
+✔ binary files round-trip including empty input and every byte (396.6469ms)
+✔ independent Node crypto decrypts a WebCrypto envelope (132.0268ms)
+✔ WebCrypto opens an independently constructed deterministic envelope (139.5492ms)
+✔ fresh randomness changes salt, nonce, and ciphertext for repeated input (138.2042ms)
+✔ wrong passphrases and authenticated header/ciphertext/tag tampering release no output (577.0595ms)
+✔ strict format rejects oversized work factors, malformed lengths, trailing bytes and wrong magic before KDF (83.3804ms)
+✔ Unicode passphrases are exact UTF-8 without normalization and invalid inputs are rejected (226.1227ms)
+✔ the full 8 MiB boundary recovers without truncation (397.3352ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2148.0726

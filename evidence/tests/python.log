@@ -1,0 +1,25 @@
+test_catalog_owns_the_accepted_original_bytes (test_contract_store.ContractTests.test_catalog_owns_the_accepted_original_bytes) ... ok
+test_context_modes_are_explicit (test_contract_store.ContractTests.test_context_modes_are_explicit) ... ok
+test_rejects_ambiguous_json_and_nested_shapes (test_contract_store.ContractTests.test_rejects_ambiguous_json_and_nested_shapes) ... ok
+test_cancel_publish_race_has_one_terminal_outcome (test_contract_store.StoreTests.test_cancel_publish_race_has_one_terminal_outcome) ... ok
+test_concurrent_request_retries_share_one_receipt (test_contract_store.StoreTests.test_concurrent_request_retries_share_one_receipt) ... ok
+test_method_change_fails_closed_and_events_are_immutable (test_contract_store.StoreTests.test_method_change_fails_closed_and_events_are_immutable) ... ok
+test_publication_rejects_a_different_frozen_specification (test_contract_store.StoreTests.test_publication_rejects_a_different_frozen_specification) ... ok
+test_restart_fences_attempts_and_preserves_cancel (test_contract_store.StoreTests.test_restart_fences_attempts_and_preserves_cancel) ... ok
+test_terminal_result_and_retry_are_immutable (test_contract_store.StoreTests.test_terminal_result_and_retry_are_immutable) ... ok
+test_actual_create_execute_download_and_head (test_http.HttpTests.test_actual_create_execute_download_and_head) ... ok
+test_cross_origin_files_and_invalid_contracts (test_http.HttpTests.test_cross_origin_files_and_invalid_contracts) ... ok
+test_legacy_asset_rewrites_and_fonts (test_http.HttpTests.test_legacy_asset_rewrites_and_fonts) ... ok
+test_all_eight_vectors_both_directions_match_reference (test_native.NativeInteropTests.test_all_eight_vectors_both_directions_match_reference) ... ok
+test_corruption_order_replay_and_context_binding (test_native.NativeInteropTests.test_corruption_order_replay_and_context_binding) ... ok
+test_deadline_and_cancellation_reap_real_delayed_child (test_native.NativeInteropTests.test_deadline_and_cancellation_reap_real_delayed_child) ... ok
+test_owned_adapter_exits_normally_without_parent_eof (test_native.NativeInteropTests.test_owned_adapter_exits_normally_without_parent_eof) ... ok
+test_strict_cross_language_serialization (test_native.NativeInteropTests.test_strict_cross_language_serialization) ... ok
+test_zero_length_export_and_fresh_context_replay_limit (test_native.NativeInteropTests.test_zero_length_export_and_fresh_context_replay_limit) ... ok
+test_complete_native_result_is_independently_verified (test_oracle.OracleTests.test_complete_native_result_is_independently_verified) ... ok
+test_semantic_mutations_are_rejected_even_after_rehashing_calls (test_oracle.OracleTests.test_semantic_mutations_are_rejected_even_after_rehashing_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 7.689s
+
+OK

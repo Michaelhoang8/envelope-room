@@ -1,5 +1,5 @@
 :root {
-  font-family: Arial, sans-serif;
+  font-family: Syne, sans-serif;
   color: #4a453d;
   background: #f8f6f0;
   font-synthesis: none;
@@ -395,5 +395,130 @@ details p {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Shared local typefaces and dark presentation; legacy cryptographic engine unchanged. */
+@font-face {
+  font-family: Syne;
+  src: url("/fonts/Syne.ttf");
+  font-weight: 400 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Victor Mono";
+  src: url("/fonts/VictorMono.ttf");
+  font-weight: 100 700;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  color: #e9eef9;
+  background: #0b101d;
+  font-size: 16px;
+}
+header {
+  background: #101827;
+  border-color: #2c3750;
+}
+button {
+  font-size: 14px;
+  color: #b9caeb;
+  background: #151f32;
+  border-color: #425471;
+}
+button:hover {
+  background: #203352;
+  border-color: #92b3ff;
+}
+.tabs {
+  border-color: #2c3750;
+}
+.tabs button {
+  color: #9aa8c0;
+}
+.tabs button[aria-pressed="true"] {
+  color: #e9eef9;
+  border-color: #92b3ff;
+}
+.file-card {
+  background: #101827;
+  border-color: #425471;
+}
+.eyebrow {
+  color: #9aa8c0;
+  font-size: 12px;
+}
+.file-card p:not(.eyebrow),
+#password-note,
+label,
+#message {
+  font-size: 14px;
+  color: #b0bdd3;
+}
+.file-card button {
+  font-size: 14px;
+}
+input {
+  background: #0b101d;
+  color: #e9eef9;
+  border-color: #425471;
+}
+#execute {
+  background: #92b3ff;
+  color: #101827;
+  border-color: #92b3ff;
+}
+#execute:hover {
+  background: #afc7ff;
+}
+.error {
+  color: #ff9c8c !important;
+}
+.artifact-stage {
+  background: radial-gradient(ellipse at center, #203352 0%, transparent 65%);
+}
+.envelope-art {
+  background: #2a3f64;
+  border-color: #657ca5;
+}
+.paper {
+  background: repeating-linear-gradient(
+    0deg,
+    #263652 0 18px,
+    #425471 18px 19px
+  );
+  border-color: #263652;
+}
+.face {
+  background: linear-gradient(145deg, #293e63, #3b5684);
+}
+.flap {
+  background: linear-gradient(160deg, #5a75a2, #2d4267);
+}
+.envelope-art > span {
+  font-family: "Victor Mono", monospace;
+  color: #ccdafa;
+  font-size: 12px;
+}
+.seal-mark {
+  background: #92b3ff;
+}
+summary,
+details,
+.meta,
+.metadata,
+.receipt {
+  color: #bdc8db;
+}
+code,
+pre {
+  font-family: "Victor Mono", monospace;
+  overflow-wrap: anywhere;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
   }
 }

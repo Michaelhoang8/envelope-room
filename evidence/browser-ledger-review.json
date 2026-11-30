@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "at": "2026-11-30T01:28:22.567103+00:00",
+  "passed": true,
+  "study": "377f4b9ebbdd4076b1d60c39e782b530",
+  "download_file": "evidence/browser-study.json",
+  "download_sha256": "c270e6dbd75a693f119dbc72ba0a62562e6feded21eaa9f11f929dc8d001ca51",
+  "method_identity": "819ccc006140e95d6c7a3b5277dcde8c88956d5a931f3d5f8f934dd870e53c27",
+  "report_sha256": "08b1424cae1524885f359ddea4c789fc61fd3206df89db76a2e3c063a566eef7",
+  "state": "completed",
+  "attempt": 1,
+  "events": 3,
+  "specification": {
+    "position": 3,
+    "request_key": "83411d3d-5145-41c5-9020-6dabd9392092",
+    "scenario": "altered-tag",
+    "title": "ChaCha20 / rejected tag and retry",
+    "vector": "m3-a3"
+  },
+  "scope": "Read-only SQLite comparison against the exact browser-downloaded JSON: frozen request, report, report digest, state, attempt and full events. Browser actions were performed by the coordinating CUA reviewer, not this check."
+}

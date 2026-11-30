@@ -1,0 +1,42 @@
+{
+  "version": "1.100.1 (20ddd0171 2026-11-25)",
+  "date": "2026-11-27",
+  "manifest_sha256": "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273",
+  "components": [
+    {
+      "package": "rustc",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rustc-1.100.1-x86_64-pc-windows-gnu.tar.xz",
+      "sha256": "d22d212fae56034ed225dc690816add8c5c66e79ef9b1bf2099487abec7a7e35",
+      "bytes": 104204148,
+      "installed_files": 46
+    },
+    {
+      "package": "rust-std",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rust-std-1.100.1-x86_64-pc-windows-gnu.tar.xz",
+      "sha256": "3a0f58898d137dd68c8cfc3533989914420d7f4135cde62fbefec2d9a83058d6",
+      "bytes": 28129876,
+      "installed_files": 61
+    },
+    {
+      "package": "cargo",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/cargo-1.100.1-x86_64-pc-windows-gnu.tar.xz",
+      "sha256": "bd14749fe374b07fec634468ca97030abe0fbe881ac5bbee4b526ece1a17d09c",
+      "bytes": 12164792,
+      "installed_files": 45
+    },
+    {
+      "package": "rust-mingw",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rust-mingw-1.100.1-x86_64-pc-windows-gnu.tar.xz",
+      "sha256": "57952de9d26e918229a67875aac81729e18932592af6c21a2de1224594da63a6",
+      "bytes": 5486912,
+      "installed_files": 48
+    },
+    {
+      "package": "rustfmt-preview",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rustfmt-1.100.1-x86_64-pc-windows-gnu.tar.xz",
+      "sha256": "afd648c7ae9855adf942804d8ad41ff31b0d9636e9347c26ea45ea0211400fa2",
+      "bytes": 3365232,
+      "installed_files": 6
+    }
+  ]
+}

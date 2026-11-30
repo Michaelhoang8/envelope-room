@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "at": "2026-11-30T01:33:17.735326+00:00",
+  "platform": "win32",
+  "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+  "scope": "Actual host tests, legacy tests and syntax checks. Browser execution is separate and is not claimed by this report.",
+  "source_sha256": {
+    "envelope/__init__.py": "a16e0ea9020ce2b4967853e9313d936b86612b32f7270298b55d46abe108afc2",
+    "envelope/contract.py": "23212b57b579a93db87a330496fe9766af2a44a788319470cbf844315d0c8b6d",
+    "envelope/controller.py": "3e14c276f2a4c1a4303bb1aa8e56d5902feb2f41e12e4a3ef2e0996f7443afbd",
+    "envelope/engine.py": "22b05dc99757563c5baa8d0d0fc9ca801cd0df1ae5905d959963cbe14422f8a4",
+    "envelope/http.py": "26581dbeeff7b949e26a91e76a7c5dbd8afcb9109d492e9a088d5e150aac7245",
+    "envelope/source.py": "08675d86e31cd76e029117278ec7e89031b13f08d9e2ab8e48079008cce51d4f",
+    "envelope/store.py": "8dc58d6f2e234b32256a7a484dc3183e7b55e0c24da33a3be59b0da94cbb4583",
+    "adapters/go/go.mod": "087a2fc78b029ea08a9dd2a8714bc569af7e00f402fdb1a6ad72fb6f9d6bca47",
+    "adapters/go/go.sum": "11179659d4f6f047f0e550c283f9da4b5ecd91764e2afa57805c0482c9b2f279",
+    "adapters/go/main.go": "53f3e01d7c26fffff228e6eb212f92a37ddaeed49897afe78c2da138f0d040b7",
+    "adapters/rust/Cargo.lock": "8ce42b69faab0244df561d752ee6890683bf05c6738b6252f8862972178829cf",
+    "adapters/rust/Cargo.toml": "ff4e1b99cea8de425012234636b3a22e2c8647c9a9301acbe27284493e43abd5",
+    "adapters/rust/src/main.rs": "2579635dc49a358c10c3706a3c08054298d6341235ec88f710d11e5bb48368eb",
+    "tests/test_contract_store.py": "41acfcf1d474e88a1e884df3af0aa3f926de3d6669b6393f9e3dcd97727283d2",
+    "tests/test_http.py": "cce3d4b785e1957de657a3ca3bded00ddbc24d328e35f97a7795e7d132339a50",
+    "tests/test_native.py": "733a83fd5e536cfbb6ff90604e2f3220daa28a32dc6fbe6bc1ea25b0b1e1b989",
+    "tests/test_oracle.py": "6540ab1432f99e555c004bc44246427c738d9878e456bae6c75bf2c1673de146",
+    "scripts/build.py": "9a31913a4f2c692a60b3bb92476f50f0f0cc96cd89ee075a723f023bdb417754",
+    "scripts/finalize_evidence.py": "d06133958cba1c0d694bb1ba78db6e1e3944f7e7361e9071b342affdd0b2bd23",
+    "scripts/qualify.py": "1cca53f34a8808a2e9d12f212b8228afd27ffbeaf2f84c97b1755fdb37197404",
+    "scripts/seed_demo.py": "90226ecdf3d5148be87efcdc299a48e848c1f2e4e1e761c4841ad82d41176cbd",
+    "scripts/validate.py": "df486d58fcc371383bc11e148023dd7bd733a9b7ce2022d738659efe82343681",
+    "scripts/verify_browser.py": "4919b4ce61966307933063101f88e9eeab8cfca528bc41c07cb3a38abfee5b5d",
+    "scripts/verify_study.py": "e811ee4859e753a6dec3a6716d38673f12c253510664449823644ab6923ecf06",
+    "web/app.js": "19e7e8c9c9691eb698135c94f5b5b44c34de6cb9f3fbe7f4f2d360f383b879e4",
+    "web/index.html": "a443c9ad24fa3a3596cb2613ffcc93abceae04f6012701848fa76aef653a2776",
+    "web/style.css": "b215450e476819193b5c2cf946c5da6660fbadbd81366a377ef625ef36c62e30",
+    "legacy/app.js": "59a60379af66c37e35a087a690d80b407c2aff216cb3d996106b636eb4e8fb7b",
+    "legacy/core.js": "b7217ecccdbbc9e37a5519d16587db543a29270019ab1682d154932b5749939b",
+    "legacy/index.html": "2f7f2304570282dedd4278b0f27da8361b5bf01076d1714146f8275ce070c1ba",
+    "legacy/run.py": "bef146c893ec37c9178be4935867938a26a2f6b009daa0f1c62157c317e66be5",
+    "legacy/style.css": "f2eac292f2aae5d015759cd5ad51fb2ca3e1500abcfe76a3473f6412bded5935",
+    "legacy/tests/core.test.js": "ca55d39e871fb9b458a9c55b58f11c0e1dfd0f896b1978cbaf48fe46b71ff5b1",
+    "legacy/tests/test_server.py": "9e35b447f9984f3bf472619e054213da333ba25dd2c78087fc4aa7637958a571",
+    "legacy/worker.js": "455ea7ef64bfc40141b0838bb5af85e32a22bc7ada9a853338153f2595a1ebd6"
+  },
+  "checks": [
+    {
+      "name": "python",
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": ".",
+      "started": "2026-11-30T01:33:06.896031+00:00",
+      "exit_code": 0,
+      "log": "evidence/tests/python.log",
+      "sha256": "d6742e412cb41785ecb7fb66b71f074a44ba62fa751c23de1e69caa1d18325a8"
+    },
+    {
+      "name": "legacy-node",
+      "command": [
+        "node",
+        "--test",
+        "tests/core.test.js"
+      ],
+      "cwd": "legacy",
+      "started": "2026-11-30T01:33:14.776963+00:00",
+      "exit_code": 0,
+      "log": "evidence/tests/legacy-node.log",
+      "sha256": "e759e4e563bf96f029e6f14a5bde78373bee5a9a866808f7db91595da6bf2cf2"
+    },
+    {
+      "name": "legacy-http",
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "cwd": "legacy",
+      "started": "2026-11-30T01:33:16.975429+00:00",
+      "exit_code": 0,
+      "log": "evidence/tests/legacy-http.log",
+      "sha256": "fbc11b24ade9484437ebb34ce2eba84b7d8ad73fff444e60d17010c9aee4c80e"
+    },
+    {
+      "name": "ui-syntax",
+      "command": [
+        "node",
+        "--check",
+        "web/app.js"
+      ],
+      "cwd": ".",
+      "started": "2026-11-30T01:33:17.637001+00:00",
+      "exit_code": 0,
+      "log": "evidence/tests/ui-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "browser-script-syntax",
+      "command": [
+        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "py_compile",
+        "scripts/verify_browser.py"
+      ],
+      "cwd": ".",
+      "started": "2026-11-30T01:33:17.675973+00:00",
+      "exit_code": 0,
+      "log": "evidence/tests/browser-script-syntax.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

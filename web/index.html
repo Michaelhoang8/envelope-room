@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Envelope Room — HPKE interoperability</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <a href="/" class="wordmark">Envelope<br /><span>Room</span></a>
+      <p class="header-label">HPKE / RFC 9180<br />Public fixture workbench</p>
+      <nav aria-label="Workbench">
+        <button id="history-open">History</button
+        ><button id="source-open">Source</button><a href="/legacy/">Legacy</a
+        ><button class="primary" id="new-open">New study</button>
+      </nav>
+    </header>
+    <main>
+      <section class="study-heading" aria-labelledby="study-title">
+        <div>
+          <p class="eyebrow" id="suite-label">X25519 · HKDF-SHA256</p>
+          <h1 id="study-title">No study selected</h1>
+        </div>
+        <div class="study-state">
+          <span id="study-status">Ready</span><span id="attempt-label"></span
+          ><a id="download" hidden>Export study</a
+          ><button id="cancel" hidden>Cancel study</button>
+        </div>
+      </section>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <section id="empty" class="empty">
+        <p>Compare Rust and Go against the finalized CFRG vectors.</p>
+        <button class="primary" id="empty-new">Create a study</button>
+        <p class="secondary">
+          Eight selected vectors. 257 messages per vector. Public test keys
+          only.
+        </p>
+      </section>
+      <section id="workbench" hidden>
+        <div class="context-line">
+          <span id="context-mode"></span><span id="context-aead"></span
+          ><span id="context-source"></span><span id="context-scenario"></span>
+        </div>
+        <div class="direction-line">
+          <div role="group" aria-label="Interoperability direction">
+            <button data-direction="0" aria-pressed="true">
+              Rust sends · Go opens</button
+            ><button data-direction="1" aria-pressed="false">
+              Go sends · Rust opens
+            </button>
+          </div>
+          <button id="setup-open">Inspect setup</button>
+        </div>
+        <section class="protocol" aria-label="Selected delivery">
+          <div class="endpoint sender">
+            <p class="eyebrow">Sender</p>
+            <h2 id="sender-name"></h2>
+            <p id="sender-library" class="mono secondary"></p>
+            <div class="endpoint-rule"></div>
+            <dl>
+              <div>
+                <dt>Source message</dt>
+                <dd id="message-index"></dd>
+              </div>
+              <div>
+                <dt>Encapsulation</dt>
+                <dd>32 bytes</dd>
+              </div>
+            </dl>
+            <p id="sender-check" class="check-text"></p>
+          </div>
+          <div class="transit">
+            <p class="eyebrow" id="delivery-label"></p>
+            <div class="wire">
+              <span></span><b id="wire-status"></b><span></span>
+            </div>
+            <p id="mutation-label"></p>
+            <div id="nonce" class="nonce mono"></div>
+            <p class="secondary">
+              Reference nonce at the receiver’s expected index
+            </p>
+          </div>
+          <div class="endpoint receiver">
+            <p class="eyebrow">Receiver</p>
+            <h2 id="receiver-name"></h2>
+            <p id="receiver-library" class="mono secondary"></p>
+            <div class="endpoint-rule"></div>
+            <dl>
+              <div>
+                <dt>Successful opens</dt>
+                <dd id="receiver-sequence"></dd>
+              </div>
+              <div>
+                <dt>Plaintext returned</dt>
+                <dd id="plaintext-state"></dd>
+              </div>
+            </dl>
+            <p id="receiver-check" class="check-text"></p>
+          </div>
+        </section>
+        <section class="delivery-sequence" aria-label="Delivery sequence">
+          <div class="section-line">
+            <h2>Delivery sequence</h2>
+            <p id="sequence-summary"></p>
+          </div>
+          <div
+            id="overview"
+            class="overview"
+            role="img"
+            aria-label="Authentication outcomes across the delivery sequence"
+          ></div>
+          <div class="cursor-controls">
+            <button id="previous">Previous</button
+            ><label for="cursor"
+              >Selected delivery <output id="cursor-label">0</output></label
+            ><input
+              type="range"
+              id="cursor"
+              min="0"
+              max="256"
+              value="0"
+            /><button id="next">Next</button
+            ><button id="first-failure">First rejection</button>
+          </div>
+        </section>
+        <section class="byte-section" aria-labelledby="byte-title">
+          <div class="section-line">
+            <h2 id="byte-title">Wire bytes</h2>
+            <div class="byte-legend">
+              <span>Unchanged</span><span class="changed">Modified</span
+              ><span class="tag">Authentication tag</span>
+            </div>
+          </div>
+          <div class="byte-panels">
+            <div>
+              <h3>Transmitted bytes <span id="cipher-length"></span></h3>
+              <div id="cipher-bytes" class="bytes"></div>
+            </div>
+            <div>
+              <h3>Published reference</h3>
+              <div id="reference-bytes" class="bytes"></div>
+            </div>
+          </div>
+          <div class="payloads">
+            <div>
+              <h3>Additional authenticated data</h3>
+              <p id="aad-text" class="mono"></p>
+              <code id="aad-hex"></code>
+            </div>
+            <div>
+              <h3>Receiver output</h3>
+              <p id="plaintext-text" class="mono"></p>
+              <code id="plaintext-hex"></code>
+            </div>
+          </div>
+        </section>
+        <section class="evidence-section">
+          <div class="section-line">
+            <h2>Execution record</h2>
+            <button id="evidence-toggle" aria-expanded="false">
+              Show checks
+            </button>
+          </div>
+          <div id="execution-detail" hidden>
+            <div id="call-table"></div>
+            <div id="events"></div>
+            <p id="method-note" class="secondary"></p>
+          </div>
+        </section>
+      </section>
+    </main>
+    <footer>
+      <p>Maintained libraries · Rust hpke 0.15.2 / Go CIRCL 1.6.5</p>
+      <p>
+        Selected-profile evidence. No production-security or full-conformance
+        claim.
+      </p>
+    </footer>
+
+    <dialog id="new-dialog" aria-labelledby="new-title">
+      <form id="new-form">
+        <div class="dialog-top">
+          <h2 id="new-title">New study</h2>
+          <button type="button" data-close>Close</button>
+        </div>
+        <fieldset id="new-fields">
+          <label
+            >Study name<input
+              name="title"
+              required
+              maxlength="80"
+              value="Authenticated delivery"
+          /></label>
+          <div class="form-pair">
+            <label
+              >Mode<select name="mode">
+                <option value="0">Base</option>
+                <option value="1">PSK</option>
+                <option value="2">Auth</option>
+                <option value="3" selected>AuthPSK</option>
+              </select></label
+            ><label
+              >AEAD<select name="aead">
+                <option value="1">AES-128-GCM</option>
+                <option value="3">ChaCha20-Poly1305</option>
+              </select></label
+            >
+          </div>
+          <label
+            >Delivery exercise<select name="scenario">
+              <option value="clean">Unmodified sequence</option>
+              <option value="altered-tag" selected>
+                Altered tag, then original retry
+              </option>
+              <option value="altered-aad">
+                Altered AAD, then original retry
+              </option>
+              <option value="out-of-order">Next message delivered early</option>
+              <option value="same-context-replay">
+                Replay after a successful open
+              </option>
+              <option value="wrong-info">Wrong setup info</option>
+              <option value="wrong-psk">Wrong preshared key</option>
+              <option value="wrong-sender">Wrong sender public key</option>
+              <option value="truncated-encapsulation">
+                31-byte encapsulation
+              </option>
+            </select></label
+          ><label
+            >Mutation index (0–255)<input
+              name="position"
+              type="number"
+              min="0"
+              max="255"
+              step="1"
+              value="3"
+              required
+          /></label>
+          <p class="secondary">
+            Both directions run. Sender outputs are checked against every
+            published ciphertext and exporter. Exercises change receiver
+            delivery only.
+          </p>
+          <p class="fixture-note">
+            All keys, messages and entropy are published test fixtures.
+          </p>
+          <button class="primary" type="submit">Run study</button>
+        </fieldset>
+        <p id="form-error" role="alert"></p>
+      </form>
+    </dialog>
+    <dialog id="history-dialog" aria-labelledby="history-title">
+      <div class="dialog-top">
+        <h2 id="history-title">Study history</h2>
+        <button data-close>Close</button>
+      </div>
+      <div id="history-list"></div>
+    </dialog>
+    <dialog id="source-dialog" aria-labelledby="source-title">
+      <div class="dialog-top">
+        <h2 id="source-title">Source & scope</h2>
+        <button data-close>Close</button>
+      </div>
+      <div id="source-content"></div>
+    </dialog>
+    <dialog id="setup-dialog" aria-labelledby="setup-title">
+      <div class="dialog-top">
+        <h2 id="setup-title">Setup bytes</h2>
+        <button data-close>Close</button>
+      </div>
+      <div id="setup-content"></div>
+    </dialog>
+  </body>
+</html>

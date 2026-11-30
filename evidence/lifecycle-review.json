@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "reviewed_utc": "2026-11-30T01:18:25.420932+00:00",
+  "status": "passed",
+  "reviewer": "Independent sibling agent",
+  "source_scope": [
+    "Strict native serialization and public vector selection",
+    "Failed open plaintext contract and sequence observation limits",
+    "Native process ownership and bounded outputs",
+    "SQLite attempt, frozen request and cancellation/publication fencing"
+  ],
+  "executed": [
+    "Three invalid Unicode scalar/DEL titles reject before canonical encoding",
+    "Temporary SQLite mismatched report specification rejects with explicit specification error and leaves running state/no report",
+    "Matching frozen specification publishes in same temporary ledger"
+  ],
+  "resolved_findings": [
+    "Title allowed lone surrogate before strict scalar validation was added",
+    "Store.finish did not cross-bind the result specification with its admitted request; now compares canonically inside publication transaction"
+  ],
+  "limits": [
+    "No Rust or Go execution by this reviewer",
+    "No owner18-test suite execution claimed",
+    "No live service, browser, actual crypto, or production-security certification by this review"
+  ],
+  "files": {
+    "adapters/rust/src/main.rs": "2579635dc49a358c10c3706a3c08054298d6341235ec88f710d11e5bb48368eb",
+    "adapters/go/main.go": "53f3e01d7c26fffff228e6eb212f92a37ddaeed49897afe78c2da138f0d040b7",
+    "envelope/contract.py": "23212b57b579a93db87a330496fe9766af2a44a788319470cbf844315d0c8b6d",
+    "envelope/source.py": "08675d86e31cd76e029117278ec7e89031b13f08d9e2ab8e48079008cce51d4f",
+    "envelope/engine.py": "22b05dc99757563c5baa8d0d0fc9ca801cd0df1ae5905d959963cbe14422f8a4",
+    "envelope/store.py": "8dc58d6f2e234b32256a7a484dc3183e7b55e0c24da33a3be59b0da94cbb4583",
+    "envelope/controller.py": "3e14c276f2a4c1a4303bb1aa8e56d5902feb2f41e12e4a3ef2e0996f7443afbd"
+  }
+}

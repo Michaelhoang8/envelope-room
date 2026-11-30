@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "at": "2026-11-30T01:32:33.879205+00:00",
+  "operator": "Coordinating CUA reviewer",
+  "actual_study": "377f4b9ebbdd4076b1d60c39e782b530",
+  "request": {
+    "title": "ChaCha20 / rejected tag and retry",
+    "vector": "m3-a3",
+    "scenario": "altered-tag",
+    "position": 3
+  },
+  "observed": [
+    "Created new study through form and observed completed native result",
+    "Delivery 4 of 258 rejected the changed tag without plaintext",
+    "Delivery 5 of 258 accepted the original retry, counter 3 to 4, 29 plaintext bytes",
+    "Switched to Go sender and Rust receiver; inspected setup normalization, source and execution",
+    "Downloaded actual native JSON; independent original-vector verification and separate read-only SQLite comparison passed",
+    "Preserved legacy sample actually sealed from 57 bytes to a 117-byte envelope with public test passphrase"
+  ],
+  "mobile": {
+    "requested_viewport": [
+      390,
+      844
+    ],
+    "document_client_width": 375,
+    "document_scroll_width": 375,
+    "delivery_ticks": 258,
+    "positive_tick_widths": true,
+    "tick_bounds": [
+      24,
+      351
+    ],
+    "strip_bounds": [
+      20,
+      355
+    ],
+    "home_end": "1 of 258 and 258 of 258",
+    "first_rejection": "4 of 258"
+  },
+  "console": {
+    "desktop_warnings_errors": [],
+    "mobile_warnings_errors": []
+  },
+  "css_correction": "Only narrow delivery-strip sizing changed after desktop captures; mobile captures use the final CSS. Native method and stored receipt remained unchanged.",
+  "download": "evidence/browser-study.json",
+  "oracle": "evidence/browser-study-verification.json",
+  "ledger_comparison": "evidence/browser-ledger-review.json",
+  "screenshots": "docs/screenshots/manifest.json",
+  "limits": "Recorded from the reviewer\u2019s actual observations. This record is not an automated browser recording, a production deployment, or historical development footage."
+}

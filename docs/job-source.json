@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "employer": "1Password",
+  "title": "Junior Developer",
+  "team_as_described": "New Data Security team",
+  "official_url": "https://jobs.ashbyhq.com/1password/a492badd-a02f-4360-aa15-7ea8c6e2c85e",
+  "verified_date": "2026-11-29",
+  "direct_page_status": "404",
+  "indexed_official_page": "Full employer-hosted Ashby description returned by search index; index crawl displayed last month.",
+  "current_application_status": "Not established: direct page is unavailable. Do not represent this as an actively accepting vacancy.",
+  "original_posted_date": null,
+  "location": "Remote United States and Canada, as stated in indexed official body",
+  "experience": "0\u20132+ years of software development experience, as stated in indexed body",
+  "responsibilities_paraphrased": [
+    "Shared cryptographic and security libraries",
+    "Implementing new specifications and proofs of concept",
+    "Testing and debugging",
+    "Design and code review"
+  ],
+  "languages_described": [
+    "Rust and Go as useful experience/bonus skills"
+  ],
+  "project_mapping": {
+    "shared_libraries": "Two maintained native HPKE implementations behind the same strict public-fixture adapter contract",
+    "specifications": "Pinned RFC9180/CFRG vectors, mode/context binding, ordered multi-message operations and exporter checks",
+    "debugging": "Authored corruption/replay/order cases, explicit erratum7121 serialization difference, byte and source inspection",
+    "reliability": "Transactional immutable study publication, cancellation fencing and actual process-loss recovery"
+  },
+  "scope_limits": [
+    "Independent portfolio project; no employer affiliation or work-history claim",
+    "Restricted X25519/HKDF-SHA256/two-AEAD profile; no full RFC, audit, side-channel or production security claim",
+    "No user-supplied keys or messages in the new workbench; public fixture values only"
+  ]
+}

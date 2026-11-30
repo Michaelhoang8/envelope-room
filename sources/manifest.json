@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "publisher": "CFRG draft-irtf-cfrg-hpke repository",
+  "commit": "5f503c564da00b0687b3de75f1dfbdfc4079ad31",
+  "url": "https://raw.githubusercontent.com/cfrg/draft-irtf-cfrg-hpke/5f503c564da00b0687b3de75f1dfbdfc4079ad31/test-vectors.json",
+  "original_bytes": 5892257,
+  "original_sha256": "61fc662f01996cd06d713dacf5e133167bd309a1f329442d53f1e21a47b3ede6",
+  "gzip_sha256": "4013a238595612836d11e5d5a6a999cd242f070f528179ef126bca1fc47d184c",
+  "vectors_total": 128,
+  "selection": {
+    "kem_id": 32,
+    "kdf_id": 1,
+    "aead_ids": [
+      1,
+      3
+    ],
+    "modes": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "selected_indices": [
+    0,
+    1,
+    2,
+    3,
+    8,
+    9,
+    10,
+    11
+  ],
+  "private_material": "All keys/PSKs are public test fixtures; do not use them for real data.",
+  "source_scope": "Unmodified finalized repository bytes in deterministic gzip; application selects eight entries without altering the originals.",
+  "licence_scope": "IETF/IRTF contribution notices and Trust Legal Provisions apply separately from application MIT licence; see sources/notices and docs/PROVENANCE.md."
+}

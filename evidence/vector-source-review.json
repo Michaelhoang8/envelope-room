@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "reviewed_at": "2026-11-30T00:45:47.097967+00:00",
+  "scope": "Independent read-only source/provenance review and Python vector parsing/clamping-bit/nonce checks. No project code, cryptographic implementation, Rust/Go execution, service, browser or real-secret operations were performed. This is not a cryptographic audit or production-security certification.",
+  "vector_source": {
+    "url": "https://raw.githubusercontent.com/cfrg/draft-irtf-cfrg-hpke/5f503c564da00b0687b3de75f1dfbdfc4079ad31/test-vectors.json",
+    "revision": "5f503c564da00b0687b3de75f1dfbdfc4079ad31",
+    "bytes": 5892257,
+    "sha256": "61fc662f01996cd06d713dacf5e133167bd309a1f329442d53f1e21a47b3ede6",
+    "records": 128,
+    "selected_records": 8,
+    "selected_unclamped_private_serializations": 20,
+    "reference": "RFC9180 Appendix A and its TestVectors bibliography explicitly pin this exact commit, independently checked in the official RFC HTML. Public known-answer keys are test fixtures, not usable secrets."
+  },
+  "executed_checks": [
+    {
+      "mode": 0,
+      "kem_id": 32,
+      "kdf_id": 1,
+      "aead_id": 1,
+      "sequential_encryptions": 257,
+      "exporters": 3,
+      "nonce_xor_big_endian_indices_0_through_256": "exact",
+      "private_key_serializations": [
+        {
+          "field": "skEm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skRm",
+          "original_is_clamped": false
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "kem_id": 32,
+      "kdf_id": 1,
+      "aead_id": 1,
+      "sequential_encryptions": 257,
+      "exporters": 3,
+      "nonce_xor_big_endian_indices_0_through_256": "exact",
+      "private_key_serializations": [
+        {
+          "field": "skEm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skRm",
+          "original_is_clamped": false
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "kem_id": 32,
+      "kdf_id": 1,
+      "aead_id": 1,
+      "sequential_encryptions": 257,
+      "exporters": 3,
+      "nonce_xor_big_endian_indices_0_through_256": "exact",
+      "private_key_serializations": [
+        {
+          "field": "skEm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skRm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skSm",
+          "original_is_clamped": false
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "kem_id": 32,
+      "kdf_id": 1,
+      "aead_id": 1,
+      "sequential_encryptions": 257,
+      "exporters": 3,
+      "nonce_xor_big_endian_indices_0_through_256": "exact",
+      "private_key_serializations": [
+        {
+          "field": "skEm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skRm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skSm",
+          "original_is_clamped": false
+        }
+      ]
+    },
+    {
+      "mode": 0,
+      "kem_id": 32,
+      "kdf_id": 1,
+      "aead_id": 3,
+      "sequential_encryptions": 257,
+      "exporters": 3,
+      "nonce_xor_big_endian_indices_0_through_256": "exact",
+      "private_key_serializations": [
+        {
+          "field": "skEm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skRm",
+          "original_is_clamped": false
+        }
+      ]
+    },
+    {
+      "mode": 1,
+      "kem_id": 32,
+      "kdf_id": 1,
+      "aead_id": 3,
+      "sequential_encryptions": 257,
+      "exporters": 3,
+      "nonce_xor_big_endian_indices_0_through_256": "exact",
+      "private_key_serializations": [
+        {
+          "field": "skEm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skRm",
+          "original_is_clamped": false
+        }
+      ]
+    },
+    {
+      "mode": 2,
+      "kem_id": 32,
+      "kdf_id": 1,
+      "aead_id": 3,
+      "sequential_encryptions": 257,
+      "exporters": 3,
+      "nonce_xor_big_endian_indices_0_through_256": "exact",
+      "private_key_serializations": [
+        {
+          "field": "skEm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skRm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skSm",
+          "original_is_clamped": false
+        }
+      ]
+    },
+    {
+      "mode": 3,
+      "kem_id": 32,
+      "kdf_id": 1,
+      "aead_id": 3,
+      "sequential_encryptions": 257,
+      "exporters": 3,
+      "nonce_xor_big_endian_indices_0_through_256": "exact",
+      "private_key_serializations": [
+        {
+          "field": "skEm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skRm",
+          "original_is_clamped": false
+        },
+        {
+          "field": "skSm",
+          "original_is_clamped": false
+        }
+      ]
+    }
+  ],
+  "errata": {
+    "primary_json_url": "https://www.rfc-editor.org/api/v1/errata.json",
+    "response_sha256": "2431543d818b7c103b4b90596ddef8d3279abbdee2bfbd03784c708c02c82e65",
+    "response_bytes": 12010267,
+    "full_response_archived_by_reviewer": false,
+    "official_informative_rendering": "https://www.rfc-editor.org/rfc/inline-errata/rfc9180.html",
+    "note": "The inline rendering states it is informative, not a replacement normative reference. Direct errata web-tool redirect failed, but the official current JSON endpoint was read successfully with urllib.",
+    "records": [
+      {
+        "id": "7121",
+        "status": "Verified",
+        "type": "Technical",
+        "section": "Appendix A",
+        "updated": "2026-01-28 03:12:08",
+        "url": "https://www.rfc-editor.org/errata/eid7121",
+        "summary": "X25519 serialized private-key examples require RFC7748 clamping; retain original vectors and distinguish normalized serialization. Public keys remain equivalent because X25519 clamps internally."
+      },
+      {
+        "id": "6941",
+        "status": "Verified",
+        "type": "Technical",
+        "section": "6.1",
+        "updated": "2022-05-12 11:02:03",
+        "url": "https://www.rfc-editor.org/errata/eid6941",
+        "summary": "Single-shot reference covers all modes in Section 5.1, not only Base."
+      },
+      {
+        "id": "7251",
+        "status": "Held for Document Update",
+        "type": "Technical",
+        "section": "7.2.1",
+        "updated": "2025-01-18 18:59:45",
+        "url": "https://www.rfc-editor.org/errata/eid7251",
+        "summary": "Recommended IKM limit 66 rather than 64 bytes accommodates P-521 examples; held, not verified. Outside this X25519-only suite."
+      },
+      {
+        "id": "7790",
+        "status": "Verified",
+        "type": "Technical",
+        "section": "9.1.2",
+        "updated": "2024-04-27 09:46:43",
+        "url": "https://www.rfc-editor.org/errata/eid7790",
+        "summary": "Auth analysis does not establish Insider-Auth security."
+      },
+      {
+        "id": "7932",
+        "status": "Verified",
+        "type": "Editorial",
+        "section": "5.2",
+        "updated": "2024-05-15 04:52:40",
+        "url": "https://www.rfc-editor.org/errata/eid7932",
+        "summary": "Editorial above/below pseudocode reference."
+      },
+      {
+        "id": "7933",
+        "status": "Held for Document Update",
+        "type": "Technical",
+        "section": "5.1",
+        "updated": "2025-01-18 19:01:13",
+        "url": "https://www.rfc-editor.org/errata/eid7933",
+        "summary": "Initial sequence value zero clarification; held, not verified."
+      },
+      {
+        "id": "7934",
+        "status": "Verified",
+        "type": "Technical",
+        "section": "Sections 5.1 and 7.2.1 say:",
+        "updated": "2025-01-18 18:46:55",
+        "url": "https://www.rfc-editor.org/errata/eid7934",
+        "summary": "Distinguishes application HPKE info from internal Expand info."
+      },
+      {
+        "id": "7937",
+        "status": "Verified",
+        "type": "Technical",
+        "section": "7.1.3",
+        "updated": "2025-01-18 18:47:43",
+        "url": "https://www.rfc-editor.org/errata/eid7937",
+        "summary": "DeriveKeyPair uses the KEM suite identifier."
+      }
+    ]
+  },
+  "licence_review": {
+    "repository_notice_urls": [
+      "https://github.com/cfrg/draft-irtf-cfrg-hpke/blob/5f503c564da00b0687b3de75f1dfbdfc4079ad31/LICENSE.md",
+      "https://github.com/cfrg/draft-irtf-cfrg-hpke/blob/5f503c564da00b0687b3de75f1dfbdfc4079ad31/CONTRIBUTING.md"
+    ],
+    "trust_terms": "https://trustee.ietf.org/documents/trust-legal-provisions/tlp-5/",
+    "qualification": "Repository LICENSE points to CONTRIBUTING, which places contributions under BCP78/79 and TLP. TLP corrects the historical Simplified BSD name to Revised BSD; however Section8.g excludes Section4 from IRTF-stream documents, so generic BSD2/BSD3 attribution of the entire RFC/vector source is not justified solely by that section. Preserve exact original vectors and repository notices, retain the full TLP/IRTF attribution separately from application MIT code, and label any derived selection/clamping comparison rather than overwriting source. This records source terms, not a legal determination.",
+    "notice_sha256": {
+      "LICENSE.md": "211a08f62c037812d93fa3fe1cc8b080ed7ffbc1021eb982e8a78a895a467a3f",
+      "CONTRIBUTING.md": "0805c9a80972ea167f3c3b9aba0bbe8cc3f36387f57b6687c32c16b3f09dca1c"
+    }
+  },
+  "protocol_review": {
+    "reference": "https://www.rfc-editor.org/rfc/rfc9180.html",
+    "application_checks_to_demonstrate": [
+      "Successful Open advances sequence; authentication failure in the specified pseudocode returns no plaintext and does not advance it. Verify actual library behavior, rather than assuming identical error names.",
+      "Nonces are base nonce XOR big-endian sequence; reject exhaustion and enforce message ordering.",
+      "Within-context duplicate failure is not general replay prevention: a freshly recreated recipient context can accept the original ciphertext again unless the application adds its own policy.",
+      "Discard context after unrecoverable message loss. Do not claim recipient-compromise forward secrecy, sender identity binding beyond the key, or Insider-Auth security.",
+      "Wrong sender key may manifest only as AEAD failure. Base has no sender authentication. Auth remains subject to key-compromise impersonation."
+    ],
+    "sections": [
+      "5.2",
+      "5.1.3",
+      "8.2",
+      "9.1.1",
+      "9.7.1",
+      "9.7.3",
+      "9.7.4"
+    ]
+  },
+  "changes_made": "This evidence JSON only; original research downloads and application files untouched."
+}

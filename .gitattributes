@@ -1,0 +1,11 @@
+* text=auto eol=lf
+*.gz binary
+*.jpg binary
+*.png binary
+*.ttf binary
+*.woff2 binary
+sources/notices/** -text -whitespace
+web/fonts/*OFL.txt -text -whitespace
+adapters/rust/Cargo.toml -text -whitespace
+legacy/run.py -text -whitespace
+legacy/tests/test_server.py -text -whitespace

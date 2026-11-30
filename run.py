@@ -1,54 +1,63 @@
-"""Serve only the app's static assets on the local loopback interface."""
+"""Serve the local public-fixture workbench or execute durable queued studies."""
+
 import argparse
-import re
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os
+import sys
+import threading
 from pathlib import Path
-from urllib.parse import urlsplit
 
-ROOT = Path(__file__).resolve().parent
-ASSETS = {'/worker.js': ('worker.js', 'text/javascript'), '/': ('index.html', 'text/html'), '/style.css': ('style.css', 'text/css'),
-          '/app.js': ('app.js', 'text/javascript'), '/core.js': ('core.js', 'text/javascript')}
-
-
-class Handler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        hosts = self.headers.get_all('Host', [])
-        valid = len(hosts) == 1 and re.fullmatch(r'(?:localhost|127\.0\.0\.1)(?::[0-9]{1,5})?', hosts[0], re.I)
-        asset = ASSETS.get(urlsplit(self.path).path) if valid else None
-        status = 200 if asset else 404 if valid else 400
-        body = (ROOT / asset[0]).read_bytes() if asset else b'Not found' if valid else b'Use a loopback Host header'
-        self.send_response(status)
-        self.send_header('Content-Type', (asset[1] if asset else 'text/plain') + '; charset=utf-8')
-        self.send_header('Content-Length', str(len(body)))
-        self.send_header('Cache-Control', 'no-store')
-        self.send_header('X-Content-Type-Options', 'nosniff')
-        self.send_header('Content-Security-Policy', "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; connect-src 'none'")
-        self.end_headers()
-        if self.command != 'HEAD':
-            self.wfile.write(body)
-
-    do_HEAD = do_GET
+from envelope.controller import Controller, WorkspaceLock
+from envelope.engine import Engine
+from envelope.http import Server
+from envelope.store import Store
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port', type=int, default=8000)
+    parser.add_argument("--workspace", type=Path, default=Path(".runtime/demo"))
+    parser.add_argument("--port", type=int, default=8918)
+    parser.add_argument("--drain", action="store_true")
+    parser.add_argument(
+        "--owned",
+        action="store_true",
+        help="Exit when the invoking owner's private stdin pipe closes",
+    )
+    parser.add_argument(
+        "--pause-before-publish",
+        type=Path,
+        help="Explicit CLI-only recovery drill gate",
+    )
     args = parser.parse_args()
-    server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
-    print(f'Envelope Room: http://127.0.0.1:{server.server_port}', flush=True)
-    try:
-        server.serve_forever()
-    except KeyboardInterrupt:
-        pass
-    finally:
-        server.server_close()
+    if args.pause_before_publish and not args.drain:
+        parser.error("The publication gate is only available with --drain")
+    if args.owned:
+
+        def parent_watch():
+            while os.read(sys.stdin.fileno(), 1):
+                pass
+            os._exit(71)
+
+        threading.Thread(target=parent_watch, name="parent-owner", daemon=True).start()
+    with WorkspaceLock(args.workspace):
+        engine = Engine(args.workspace)
+        store = Store(args.workspace / "studies.sqlite")
+        controller = Controller(store, engine, args.pause_before_publish)
+        if args.drain:
+            store.recover(engine.identity)
+            while controller.once():
+                pass
+            return
+        server = Server(("127.0.0.1", args.port), store, engine)
+        controller.start()
+        print(f"Envelope Room: http://127.0.0.1:{server.server_port}", flush=True)
+        try:
+            server.serve_forever(poll_interval=0.2)
+        except KeyboardInterrupt:
+            pass
+        finally:
+            server.server_close()
+            controller.close()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
-
-
-
-
-
-

@@ -1,66 +1,108 @@
 # Envelope Room
 
-A local file-encryption workbench using WebCrypto AES-256-GCM and PBKDF2-HMAC-SHA-256. Seal binary files, inspect the format boundary, reject altered envelopes, and recover bytes only after authentication succeeds.
+A local HPKE interoperability workbench. Rust seals a complete published message sequence and Go opens it; the reverse direction runs separately. Select a delivery to inspect its ciphertext, authentication result, plaintext boundary and receiver counter.
 
-![Verified recovery](docs/workbench.png)
+The adapters use **Rust hpke 0.15.2** and **Cloudflare CIRCL 1.6.5**. They execute actual library operations against eight original CFRG vectors: X25519, HKDF-SHA256, AES-128-GCM or ChaCha20-Poly1305, and all four HPKE modes. Each vector supplies 257 messages and three exporter results. All keys and deterministic entropy are public test fixtures.
 
-## Run
+![Actual cross-language rejection and delivery inspector](docs/screenshots/browser-rejection.jpg)
+
+The screenshot shows a browser-created AuthPSK/ChaCha20 study using a deliberately altered tag. Its [actual downloaded receipt](evidence/browser-study.json) passes the [independent vector comparison](evidence/browser-study-verification.json) and [read-only ledger comparison](evidence/browser-ledger-review.json).
+
+<details>
+<summary>Full workflow gallery — ten actual captures</summary>
+
+Seeded AES-128-GCM study, inspected at the first rejected delivery.
+
+![Seeded AES interoperability overview](docs/screenshots/overview.jpg)
+
+The actual form used to create the ChaCha20 study.
+
+![Configured new study](docs/screenshots/new-study.jpg)
+
+The next delivery retries the original ciphertext; 29 plaintext bytes are released and the successful-open count advances from 3 to 4.
+
+![Authenticated retry](docs/screenshots/browser-retry.jpg)
+
+Go sender and Rust receiver setup, including the explicit private-key serialization comparison.
+
+![Setup and serialization bytes](docs/screenshots/setup-bytes.jpg)
+
+Four actual native call receipts and the durable study events.
+
+![Execution receipts](docs/screenshots/execution.jpg)
+
+Pinned source and the restricted scope of the demonstrated profile.
+
+![Source and scope](docs/screenshots/source.jpg)
+
+The final mobile layout and delivery inspection retain every tick and the slider controls.
+
+![Mobile study](docs/screenshots/mobile.jpg)
+
+![Mobile delivery and wire bytes](docs/screenshots/mobile-delivery.jpg)
+
+The preserved original app after actually sealing its 57-byte public sample into a 117-byte envelope.
+
+![Legacy sample sealed](docs/screenshots/legacy.jpg)
+
+[Capture dimensions, hashes and CSS scope](docs/screenshots/manifest.json) · [Actual browser actions](evidence/browser-session.json). Desktop behavior was unchanged by a subsequent mobile-only strip-sizing correction; both mobile captures use the corrected rule. Screenshots are local fixture workflows, not production traffic or historical development footage.
+
+</details>
+
+## Use the workbench
+
+Install Python 3.12+, Rust and Go. The retained execution used Python 3.13.17, Rust 1.100.1 and Go 1.27.4; CI pins those Rust and Go versions. A normal Rust installation needs its platform linker. The build script keeps dependency caches and binaries under `.runtime/`.
 
 ```sh
-python run.py --port 8000
+python scripts/build.py
+python scripts/seed_demo.py --workspace .runtime/demo
+python run.py --workspace .runtime/demo --port 8918
 ```
 
-Open http://127.0.0.1:8000 in a modern browser. Python 3.10+ serves only static assets. Cryptography runs in a module worker in the browser's secure localhost context. No packages, remote APIs, uploads, analytics, or automatic persistence are used. Node 22+ runs the tests.
+Open `http://127.0.0.1:8918`. Choose **New study**, a vector and a delivery exercise. The durable executor runs both language directions. Open the first failed delivery, advance to its retry, switch direction, inspect setup bytes, and download the complete study. Delivery and source-message positions in the inspector are one-based; the mutation input and cryptographic sequence counters are explicitly zero-based.
 
-The file form sits beside an envelope preview and explicit authentication status. A seal appears only after encryption succeeds; the flap opens only after authenticated recovery. Processing uses a restrained shadow pulse. Reduced-motion preferences disable transitions and animation. Header inspection remains visibly unverified.
+The input form accepts a bounded experiment specification, not arbitrary personal keys or messages. This is a fixture inspection tool, not an encryption service.
 
-## Use
+## What is exercised
 
-Choose a file of up to 8 MiB, or load the fictional example. Enter a long unique passphrase twice, then seal it. Save `sealed.envr`; retain the passphrase separately. **Test recovery with this envelope** moves the generated envelope into recovery mode. Enter the same passphrase to authenticate and download `recovered.bin`, then rename it to the original extension.
+| Boundary | Actual workflow |
+| --- | --- |
+| Interoperability | Both native implementations reproduce all ciphertexts, encapsulations and exporters, then open the other implementation's output. |
+| Authentication | Alter a tag or associated data; the failed open releases no plaintext and does not advance the successful-open counter. Retry the original delivery. |
+| Ordering | Deliver a future message early or repeat one in the same context, then observe which original ciphertext can still authenticate. |
+| Context binding | Change `info`, PSK or authenticated sender public key; inspect complete receiver failures. |
+| Serialization | Compare unchanged original vector bytes with the explicit X25519 private-key clamping correction in RFC erratum 7121. |
+| Persistence | Reuse a request key, cancel before publication, kill a worker after native computation, and restart the same SQLite workspace. |
 
-Original filenames are not embedded in the format. Empty files and all binary byte values are supported. Encryption requires at least 12 Unicode code points, with at most 1,024 UTF-8 bytes. This minimum is an input bound, not an entropy estimate. Passphrases preserve spaces and Unicode spelling exactly: no trimming or normalization. Unpaired surrogates are rejected.
+The UI exposes reference nonce bytes, but the counter shown is a wrapper's count of successful library operations. It is not a claim to read a library's private nonce state. Successful retries against the next expected ciphertext check the observable sequence behavior.
 
-Passphrase fields are cleared after an operation starts. Changing the input, mode, or passphrase discards prior output. A wrong passphrase and an authentication failure share one error message, and neither enables a plaintext download. Header inspection alone is explicitly unauthenticated.
-
-## Envelope format
-
-| Offset | Bytes | Meaning                                            |
-| ------ | ----- | -------------------------------------------------- |
-| 0      | 8     | ASCII magic/version `ENVROOM1`                     |
-| 8      | 4     | Big-endian PBKDF2 iteration count, exactly 600,000 |
-| 12     | 16    | Fresh cryptographically random salt                |
-| 28     | 12    | Fresh cryptographically random GCM nonce           |
-| 40     | 4     | Big-endian plaintext byte length                   |
-| 44     | N     | Ciphertext                                         |
-| 44 + N | 16    | GCM authentication tag                             |
-
-The complete 44-byte header is authenticated as GCM additional data. The format overhead is 60 bytes. AES keys are 256 bits and non-extractable; the GCM tag is 128 bits. `crypto.getRandomValues` generates salt and nonce independently for every seal. The key is derived from exact UTF-8 passphrase bytes with PBKDF2-HMAC-SHA-256.
-
-The parser rejects unsupported magic/version, any other iteration count, truncated data, trailing bytes, inconsistent lengths, and payloads beyond 8 MiB before key derivation. Fixing the work factor prevents an untrusted file from requesting arbitrary KDF work. The version is intentionally not a general-purpose interoperable archive format.
-
-The report includes the visible envelope parameters and SHA-256 of the complete envelope. It does not contain the passphrase, key, original filename, plaintext, or plaintext fingerprint. `authenticated: true` means the app created the envelope or successfully authenticated it; it is an application report, not a signed proof of identity or authenticity to another party.
-
-## Security boundaries
-
-The visible header reveals file length and cryptographic parameters. Offline guessing remains possible against a weak passphrase; PBKDF2 slows guesses but cannot create entropy. There is no account authentication, password reset, key escrow, key rotation, streaming encryption, or recipient identity verification. There is no claim of FIPS validation or independent security audit.
-
-The browser and page code must be trusted. A compromised device, malicious extension, modified source, or keylogger can capture files and passphrases. Downloaded plaintext remains unencrypted on disk. Clearing the workspace overwrites held byte arrays where possible and drops references; JavaScript cannot guarantee memory erasure of strings, runtime copies, or browser/download buffers. Keys are non-extractable through the WebCrypto API but are not isolated from compromised page logic.
-
-The Python server binds to loopback, checks Host headers, and exposes only an asset allowlist. Its CSP blocks network connections and external scripts. The app remains a portfolio implementation rather than an audited vault product.
-
-## Verification
+## Validation
 
 ```sh
-npm test
-npm run check
-python -m unittest discover -s tests -v
+python scripts/validate.py
+python scripts/qualify.py
+python scripts/verify_study.py evidence/qualification/altered-tag.json.gz
+python scripts/finalize_evidence.py
 ```
 
-Eight JavaScript tests cover empty/all-byte/Unicode files, the full 8 MiB boundary, fresh randomness, exact UTF-8 passphrases, malformed formats, wrong passwords, and bit flips in salt, nonce, ciphertext, and tag. Independent Node `createCipheriv`/`createDecipheriv` plus `pbkdf2Sync` verify interoperability in both directions with the WebCrypto format. A Python test checks static asset isolation and Host handling. CI covers Node 22/24 on Linux and Node 24 on Windows.
+The retained Windows qualification contains **16 complete native studies**, one additional study recovered after an actual process kill, and separate cancellation and owner-pipe-loss drills. An independent Python verifier imports neither application code nor a cryptographic library: it checks complete requests and responses against the original vector bytes, authored delivery schedules, receipt hashes and method inventory. Mutation tests make sure rehashed but incorrect evidence is rejected.
 
-Browser checks cover confirmation mismatch, successful sealing, wrong-password rejection, recovery, actual file re-import, a tampered downloaded envelope, stale-output invalidation, and clearing. The refreshed browser check verified the plain sample record byte-for-byte after recovery (57 bytes). Earlier verification also checked the 44-byte header, 16-byte tag, and report digest.
+[Validation and exact scope](docs/VALIDATION.md) · [native receipts and recovery](evidence/qualification/qualification.json) · [independent source review](evidence/vector-source-review.json) · [lifecycle review](evidence/lifecycle-review.json)
 
-## References
+The workflow defines Windows/Linux native checks and a real hosted Chromium walkthrough with video. Hosted results are not claimed until an actual run is retained. The local CUA screenshots and downloaded study above are separately retained actual review evidence.
 
-- [W3C Web Cryptography API](https://www.w3.org/TR/webcrypto-1/) defines AES-GCM additional data, tags, and PBKDF2 operations.
-- [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) lists 600,000 iterations for PBKDF2-HMAC-SHA-256. That guidance concerns password storage; it informs this fixed KDF cost, not a claim that this file format has been reviewed by OWASP.
+## Design and limits
+
+The interface centers on the sender, wire and receiver, with a full delivery strip and byte-level inspector. Syne and Victor Mono are bundled locally with their OFL notices. No font or analytics request is needed at runtime.
+
+Only the stated HPKE profile is covered. This is neither a general implementation of every RFC ciphersuite nor a cryptographic audit or compliance certification. Same-context replay rejection does not provide cross-context replay protection: a newly created context can accept the same original first ciphertext. Authentication modes require an application's trusted key/PSK distribution; this project supplies only public fixtures. It makes no production secrecy, identity management or security-audit claim.
+
+SQLite publishes a complete report atomically. After an interrupted attempt, native computation may run again; the project does not claim exactly-once execution. The workspace is trusted local storage, and the loopback service is not a hardened multi-user deployment.
+
+[Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Provenance and licences](docs/PROVENANCE.md) · [Interview guide](docs/INTERVIEW.md)
+
+## Job reference and original project
+
+The rebuild maps to 1Password's indexed **Junior Developer, Data Security** posting: shared cryptographic libraries, specifications, tests and debugging, with Rust/Go as useful experience. The primary Ashby URL returned 404 at verification, while its indexed employer text remained available. Current applications were **not established**. This is an independent portfolio project, with no employer affiliation or employment claim. [Exact source status and mapping](docs/job-source.json).
+
+The original browser AES-GCM/PBKDF2 envelope implementation and its tests remain in [legacy/](legacy/README.md), available through the **Legacy** link. Its cryptographic engine is preserved; its presentation uses the current dark palette and bundled fonts. The original screenshot in that directory is historical, not a capture of this rebuild.

@@ -1,0 +1,13 @@
+test_only_app_assets_are_exposed_and_head_has_no_body (test_server.StaticServerTests.test_only_app_assets_are_exposed_and_head_has_no_body) ... 127.0.0.1 - - [29/Nov/2026 19:33:17] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 19:33:17] "GET /worker.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 19:33:17] "GET /core.js HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 19:33:17] "GET /.git/config HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 19:33:17] "GET /../run.py HTTP/1.1" 404 -
+127.0.0.1 - - [29/Nov/2026 19:33:17] "HEAD / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 19:33:17] "GET / HTTP/1.1" 400 -
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.531s
+
+OK

@@ -1,0 +1,34 @@
+{
+  "publisher": "Google Fonts",
+  "commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+  "families": [
+    "Syne",
+    "Victor Mono"
+  ],
+  "files": [
+    {
+      "file": "Syne-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/syne/OFL.txt",
+      "sha256": "cc43cdce6f91c57989af8459341c276655e34224e954fa69c2ad700831a742d8",
+      "bytes": 4402
+    },
+    {
+      "file": "Syne.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/syne/Syne%5Bwght%5D.ttf",
+      "sha256": "ce5ac77142a65cab2248a1a2ebb740b1d4d9c20b52488877d3ff664d1356104a",
+      "bytes": 146980
+    },
+    {
+      "file": "VictorMono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/victormono/OFL.txt",
+      "sha256": "493589852331b4ea83f1d6b0cbdc157b002ffdb995cf2429acf0c9863bc8f3df",
+      "bytes": 4395
+    },
+    {
+      "file": "VictorMono.ttf",
+      "url": "https://raw.githubusercontent.com/google/fonts/5026800714d07231937d92eb4cceabf06e05d74e/ofl/victormono/VictorMono%5Bwght%5D.ttf",
+      "sha256": "6fab3abe37b456f56d180987e04a3a0c326bace2cb825bc638b6be1eb03edf8f",
+      "bytes": 194312
+    }
+  ]
+}

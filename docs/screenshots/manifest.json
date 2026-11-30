@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "capture_method": "Actual CUA screenshots by coordinating reviewer; pixel dimensions read from the saved JPEG files, not assumed from requested viewport.",
+  "main_study": "377f4b9ebbdd4076b1d60c39e782b530",
+  "method_identity": "819ccc006140e95d6c7a3b5277dcde8c88956d5a931f3d5f8f934dd870e53c27",
+  "scope": "Original public fixtures and explicitly authored delivery exercise. No real secret or production traffic. Desktop behavior was unchanged by the later mobile-only CSS correction.",
+  "desktop_css_archive": "evidence/ui/desktop-capture.css",
+  "desktop_css_sha256": "0bfb5b61a7a075088cc795cc0ec2493275ca70a465ec387e7c1e60b78f0bf4d4",
+  "current_ui_sha256": {
+    "web/index.html": "a443c9ad24fa3a3596cb2613ffcc93abceae04f6012701848fa76aef653a2776",
+    "web/app.js": "19e7e8c9c9691eb698135c94f5b5b44c34de6cb9f3fbe7f4f2d360f383b879e4",
+    "web/style.css": "b215450e476819193b5c2cf946c5da6660fbadbd81366a377ef625ef36c62e30",
+    "legacy/index.html": "2f7f2304570282dedd4278b0f27da8361b5bf01076d1714146f8275ce070c1ba",
+    "legacy/style.css": "f2eac292f2aae5d015759cd5ad51fb2ca3e1500abcfe76a3473f6412bded5935",
+    "legacy/app.js": "59a60379af66c37e35a087a690d80b407c2aff216cb3d996106b636eb4e8fb7b",
+    "legacy/core.js": "b7217ecccdbbc9e37a5519d16587db543a29270019ab1682d154932b5749939b",
+    "legacy/worker.js": "455ea7ef64bfc40141b0838bb5af85e32a22bc7ada9a853338153f2595a1ebd6"
+  },
+  "captures": [
+    {
+      "file": "docs/screenshots/overview.jpg",
+      "sha256": "4c5c9fca30bce242644ba56204901b2d39ac9f061ade7c068665800efc382268",
+      "bytes": 139154,
+      "dimensions": [
+        1265,
+        1531
+      ],
+      "saved_at": "2026-11-30T01:25:19.830978+00:00",
+      "description": "Seeded AuthPSK AES-128-GCM altered-tag study, first rejected delivery; full saved JPEG.",
+      "capture_ui": "desktop capture CSS; only the narrow strip rule changed afterward"
+    },
+    {
+      "file": "docs/screenshots/new-study.jpg",
+      "sha256": "9cb48fc7e36cbf88a619c0f8eb260d2756c4a7eee629d95265d2e10b8e3a8400",
+      "bytes": 45572,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "saved_at": "2026-11-30T01:25:30.233337+00:00",
+      "description": "Actual new-study form configured for AuthPSK ChaCha20-Poly1305 and altered tag at zero-based index 3.",
+      "capture_ui": "desktop capture CSS; only the narrow strip rule changed afterward"
+    },
+    {
+      "file": "docs/screenshots/browser-rejection.jpg",
+      "sha256": "6cc35f4cdd59ab88138aa4622e59ceda140103684bfbe297e8e0585fbe7d0f76",
+      "bytes": 138756,
+      "dimensions": [
+        1265,
+        1531
+      ],
+      "saved_at": "2026-11-30T01:25:46.705131+00:00",
+      "description": "Browser-created ChaCha20 study, delivery 4 of 258 rejected with plaintext withheld; full saved JPEG.",
+      "capture_ui": "desktop capture CSS; only the narrow strip rule changed afterward"
+    },
+    {
+      "file": "docs/screenshots/browser-retry.jpg",
+      "sha256": "5aeae51bfd4b3054b109f0b05485549ac45c459a48afbd6275154d6d1a0d81d9",
+      "bytes": 59398,
+      "dimensions": [
+        1265,
+        712
+      ],
+      "saved_at": "2026-11-30T01:26:16.558753+00:00",
+      "description": "Delivery 5 retries the unmodified source message; successful-open count 3 to 4 and 29 plaintext bytes.",
+      "capture_ui": "desktop capture CSS; only the narrow strip rule changed afterward"
+    },
+    {
+      "file": "docs/screenshots/setup-bytes.jpg",
+      "sha256": "7bc824b514b51da254dec6d1a8a7e5509e0301fcc51849ce646059c787e580b9",
+      "bytes": 56210,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "saved_at": "2026-11-30T01:26:50.349860+00:00",
+      "description": "Go sender to Rust receiver setup dialog, including original and clamped recipient private serialization.",
+      "capture_ui": "desktop capture CSS; only the narrow strip rule changed afterward"
+    },
+    {
+      "file": "docs/screenshots/execution.jpg",
+      "sha256": "4870ef9c5f59a54b4c97df8a97921ef3172d06228d9f70f28db35ece4bc05905",
+      "bytes": 60462,
+      "dimensions": [
+        1265,
+        712
+      ],
+      "saved_at": "2026-11-30T01:27:20.417989+00:00",
+      "description": "Four real owned native call receipts and three durable study events.",
+      "capture_ui": "desktop capture CSS; only the narrow strip rule changed afterward"
+    },
+    {
+      "file": "docs/screenshots/source.jpg",
+      "sha256": "a19b208792f65375ec1c438908d96cc7bf64e06a23d8673a47a9842c4592efa4",
+      "bytes": 70125,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "saved_at": "2026-11-30T01:27:35.282603+00:00",
+      "description": "Source and scope dialog with pinned original vector provenance.",
+      "capture_ui": "desktop capture CSS; only the narrow strip rule changed afterward"
+    },
+    {
+      "file": "docs/screenshots/legacy.jpg",
+      "sha256": "dffb0e1889068cd7c8ddc5a28c6a255cea00791f10629fb9963622e40cbe452a",
+      "bytes": 41550,
+      "dimensions": [
+        1265,
+        712
+      ],
+      "saved_at": "2026-11-30T01:29:55.129364+00:00",
+      "description": "Preserved AES/PBKDF2 app after actually sealing the 57-byte sample into a 117-byte envelope with a public fixture passphrase.",
+      "capture_ui": "desktop capture CSS; only the narrow strip rule changed afterward"
+    },
+    {
+      "file": "docs/screenshots/mobile.jpg",
+      "sha256": "6cf467dedee06ac7128aff977c238dc14c8ca454b98f8097b7e48536326202b9",
+      "bytes": 36393,
+      "dimensions": [
+        375,
+        812
+      ],
+      "saved_at": "2026-11-30T01:30:58.018946+00:00",
+      "description": "Final narrow layout, top of the browser-created study after the mobile-only delivery-strip correction.",
+      "capture_ui": "final mobile CSS"
+    },
+    {
+      "file": "docs/screenshots/mobile-delivery.jpg",
+      "sha256": "09b8aef2b089ffbcf1482b9a2d87e94dc98d01533248e7536211335eee117487",
+      "bytes": 38677,
+      "dimensions": [
+        375,
+        812
+      ],
+      "saved_at": "2026-11-30T01:31:10.200954+00:00",
+      "description": "Final narrow delivery strip and byte inspection; all 258 ticks remain present and slider navigation is usable.",
+      "capture_ui": "final mobile CSS"
+    }
+  ]
+}
