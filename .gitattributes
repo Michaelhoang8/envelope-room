@@ -9,3 +9,4 @@ web/fonts/*OFL.txt -text -whitespace
 adapters/rust/Cargo.toml -text -whitespace
 legacy/run.py -text -whitespace
 legacy/tests/test_server.py -text -whitespace
+evidence/ci/** -text -whitespace

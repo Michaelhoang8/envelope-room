@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "vector": "m3-a3",
+  "scenario": "clean",
+  "source_vector_index": 11,
+  "ciphertext_values_checked": 514,
+  "receiver_attempts_checked": 514,
+  "exporter_values_checked": 12,
+  "method_identity": "fd1274faa5b5326b6eaf2af42513db18f77229a4ac8573b2bfca1c027d1eef82",
+  "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+}

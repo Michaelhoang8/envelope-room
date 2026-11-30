@@ -1,0 +1,390 @@
+{
+  "schema": 1,
+  "at": "2026-11-30T01:35:37.679911+00:00",
+  "platform": "linux",
+  "python": "3.13.18 (main, Oct 26 2026, 14:20:56) [GCC 13.3.0]",
+  "studies": [
+    {
+      "name": "vector-m0-a1",
+      "study": "b44ad273064c414792eabb48e35d4a5b",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m0-a1",
+        "scenario": "clean",
+        "source_vector_index": 0,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "vector-m0-a3",
+      "study": "0dc90fb7440f41858a4ff40eb33b2391",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m0-a3",
+        "scenario": "clean",
+        "source_vector_index": 8,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "vector-m1-a1",
+      "study": "afeaf4e48342476da26ba030a41464b6",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m1-a1",
+        "scenario": "clean",
+        "source_vector_index": 1,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "vector-m1-a3",
+      "study": "dffdbb19509b41b58db3f9b35f6665bb",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m1-a3",
+        "scenario": "clean",
+        "source_vector_index": 9,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "vector-m2-a1",
+      "study": "e8eb34860a514b84aa0e2e3d07789375",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m2-a1",
+        "scenario": "clean",
+        "source_vector_index": 2,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "vector-m2-a3",
+      "study": "098a475c114440cf94a51a8b4e27b23e",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m2-a3",
+        "scenario": "clean",
+        "source_vector_index": 10,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "vector-m3-a1",
+      "study": "a110a74bd8db49a1b1ffa3c75a6caa55",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m3-a1",
+        "scenario": "clean",
+        "source_vector_index": 3,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "vector-m3-a3",
+      "study": "43604896bb634ec683975df5789fb2e7",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m3-a3",
+        "scenario": "clean",
+        "source_vector_index": 11,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "altered-tag",
+      "study": "7db3beb7c2644501a23249093d482d3a",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m3-a3",
+        "scenario": "altered-tag",
+        "source_vector_index": 11,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 516,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "altered-aad",
+      "study": "e8afaa9798b9497080560db8b1e2ebd1",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m3-a3",
+        "scenario": "altered-aad",
+        "source_vector_index": 11,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 516,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "out-of-order",
+      "study": "bd037d955b164e8282bc68b70b9f4066",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m3-a3",
+        "scenario": "out-of-order",
+        "source_vector_index": 11,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 516,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "same-context-replay",
+      "study": "a58678d4041d436d8100ff862d9bdaa7",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m3-a3",
+        "scenario": "same-context-replay",
+        "source_vector_index": 11,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 516,
+        "exporter_values_checked": 12,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "wrong-info",
+      "study": "06c88d2a918b4df88c7279a65baa621e",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m3-a3",
+        "scenario": "wrong-info",
+        "source_vector_index": 11,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 6,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "wrong-psk",
+      "study": "ceb8818ab12449f69e3a09229414b026",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m3-a3",
+        "scenario": "wrong-psk",
+        "source_vector_index": 11,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 6,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "wrong-sender",
+      "study": "9c60147d6dcc4a5cadbcf7012aec2973",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m3-a3",
+        "scenario": "wrong-sender",
+        "source_vector_index": 11,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 514,
+        "exporter_values_checked": 6,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    },
+    {
+      "name": "truncated-encapsulation",
+      "study": "b8ca0c6657b741ee92b450d94586723f",
+      "oracle": {
+        "schema": 1,
+        "status": "passed",
+        "vector": "m3-a3",
+        "scenario": "truncated-encapsulation",
+        "source_vector_index": 11,
+        "ciphertext_values_checked": 514,
+        "receiver_attempts_checked": 0,
+        "exporter_values_checked": 6,
+        "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+        "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+      }
+    }
+  ],
+  "recovery": [
+    {
+      "kind": "kill-before-commit",
+      "pid": 4834,
+      "exit_code": -9,
+      "before": {
+        "state": "running",
+        "attempt": 1,
+        "report": null
+      },
+      "after": {
+        "state": "completed",
+        "attempt": 2,
+        "report_sha256": "8773ca73821ebd637d4a3c076719e462c104435c639455e63bbfd201cc39dd54",
+        "oracle": {
+          "schema": 1,
+          "status": "passed",
+          "vector": "m3-a1",
+          "scenario": "clean",
+          "source_vector_index": 3,
+          "ciphertext_values_checked": 514,
+          "receiver_attempts_checked": 514,
+          "exporter_values_checked": 12,
+          "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+          "scope": "Independent original-vector loading, complete request/response comparison, delivery schedule, nonce indices, explicit erratum normalization and source/receipt hashes. No application or cryptographic library imports; this verifies retained evidence, not an execution attestation."
+        }
+      }
+    },
+    {
+      "kind": "cancel-before-commit",
+      "pid": 4866,
+      "exit_code": 0,
+      "observed_exit_seconds": null,
+      "state": "cancelled",
+      "report": null,
+      "events": [
+        {
+          "seq": 54,
+          "study": "c45c76ca3760438f9bde48638f9723ae",
+          "at": "2026-11-30T01:35:40.726025+00:00",
+          "kind": "queued",
+          "detail": "Awaiting the single owned executor"
+        },
+        {
+          "seq": 55,
+          "study": "c45c76ca3760438f9bde48638f9723ae",
+          "at": "2026-11-30T01:35:40.833516+00:00",
+          "kind": "running",
+          "detail": "Owned executor attempt 1"
+        },
+        {
+          "seq": 56,
+          "study": "c45c76ca3760438f9bde48638f9723ae",
+          "at": "2026-11-30T01:35:40.909448+00:00",
+          "kind": "cancel-requested",
+          "detail": "Requested through the local workbench"
+        },
+        {
+          "seq": 57,
+          "study": "c45c76ca3760438f9bde48638f9723ae",
+          "at": "2026-11-30T01:35:40.967452+00:00",
+          "kind": "cancelled",
+          "detail": "No result published"
+        }
+      ]
+    },
+    {
+      "kind": "owner-eof",
+      "pid": 4882,
+      "exit_code": 71,
+      "observed_exit_seconds": 0.0031628320000010035,
+      "state": "cancelled",
+      "report": null,
+      "events": [
+        {
+          "seq": 58,
+          "study": "1f012fbd798d4671adcb0e09679ca829",
+          "at": "2026-11-30T01:35:41.024879+00:00",
+          "kind": "queued",
+          "detail": "Awaiting the single owned executor"
+        },
+        {
+          "seq": 59,
+          "study": "1f012fbd798d4671adcb0e09679ca829",
+          "at": "2026-11-30T01:35:41.133668+00:00",
+          "kind": "running",
+          "detail": "Owned executor attempt 1"
+        },
+        {
+          "seq": 60,
+          "study": "1f012fbd798d4671adcb0e09679ca829",
+          "at": "2026-11-30T01:35:41.232075+00:00",
+          "kind": "cancel-requested",
+          "detail": "Requested through the local workbench"
+        },
+        {
+          "seq": 61,
+          "study": "1f012fbd798d4671adcb0e09679ca829",
+          "at": "2026-11-30T01:35:41.233241+00:00",
+          "kind": "cancelled",
+          "detail": "Cancellation retained across restart"
+        }
+      ]
+    }
+  ],
+  "method_identity": "8367c366d4382c8d1443d8c66e21aa9688b17c2ca674838e3ed08bc0086b80f4",
+  "build": {
+    "schema": 1,
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "go": "go version go1.27.4 linux/amd64",
+    "profile": "Rust release, Cargo --locked, Go -trimpath -mod=readonly; one Rust build job/two Go processors",
+    "source_sha256": {
+      "adapters/go/go.mod": "087a2fc78b029ea08a9dd2a8714bc569af7e00f402fdb1a6ad72fb6f9d6bca47",
+      "adapters/go/go.sum": "11179659d4f6f047f0e550c283f9da4b5ecd91764e2afa57805c0482c9b2f279",
+      "adapters/go/main.go": "53f3e01d7c26fffff228e6eb212f92a37ddaeed49897afe78c2da138f0d040b7",
+      "adapters/rust/Cargo.lock": "8ce42b69faab0244df561d752ee6890683bf05c6738b6252f8862972178829cf",
+      "adapters/rust/Cargo.toml": "ff4e1b99cea8de425012234636b3a22e2c8647c9a9301acbe27284493e43abd5",
+      "adapters/rust/src/main.rs": "2579635dc49a358c10c3706a3c08054298d6341235ec88f710d11e5bb48368eb"
+    },
+    "binaries": {
+      "rust": "ac7b7514c8803899d257d65a7f96b5cafca9457d2d9cf41ea5efce5a3a006236",
+      "go": "f195420c698f674878b5c86f079747ab152b2c1e5e81cba214e9d45e88dda59c"
+    }
+  },
+  "scope": "Actual local Rust/Go executables, 16 complete native studies plus one recovered study, and three separately authored process/cancellation drills. No browser, live key or production service execution."
+}

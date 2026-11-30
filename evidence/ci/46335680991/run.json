@@ -1,0 +1,396 @@
+{
+  "run_id": 46335680991,
+  "head_sha": "f3870b9bd64327f1df2837936d9616375221b0f1",
+  "url": "https://github.com/Michaelhoang8/envelope-room/actions/runs/46335680991",
+  "jobs": [
+    {
+      "id": 141575371331,
+      "name": "browser",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46335680991,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run python scripts/build.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python -m pip install playwright==1.58.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python -m playwright install --with-deps chromium",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run python scripts/verify_browser.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Post Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        }
+      ]
+    },
+    {
+      "id": 141575371626,
+      "name": "native (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46335680991,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/build.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run node --test legacy/tests/core.test.js",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run node --check web/app.js",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run python scripts/qualify.py --output .runtime/ci-qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    },
+    {
+      "id": 141575371758,
+      "name": "native (ubuntu-24.04)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 46335680991,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@stable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Run python scripts/build.py",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Run node --test legacy/tests/core.test.js",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run node --check web/app.js",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Run python -m unittest discover -s tests -v",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Run python scripts/qualify.py --output .runtime/ci-qualification",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/setup-go@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 26
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 27
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15339419856,
+      "name": "native-interop-Linux",
+      "size_in_bytes": 1798214,
+      "url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339419856",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339419856/zip",
+      "expired": false,
+      "created_at": "2026-11-30T01:35:42Z",
+      "expires_at": "2027-02-28T01:34:30Z",
+      "updated_at": "2026-11-30T01:35:42Z",
+      "digest": "sha256:4ba186bef3b17adbf08540c103c8d60b01f33aded95e3dc9a93bf5e2cc339d1d",
+      "workflow_run": {
+        "id": 46335680991,
+        "repository_id": 1456515809,
+        "head_repository_id": 1456515809,
+        "head_branch": "main",
+        "head_sha": "f3870b9bd64327f1df2837936d9616375221b0f1"
+      }
+    },
+    {
+      "id": 15339293767,
+      "name": "real-browser-workflow",
+      "size_in_bytes": 940102,
+      "url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339293767",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339293767/zip",
+      "expired": false,
+      "created_at": "2026-11-30T01:35:55Z",
+      "expires_at": "2027-02-28T01:34:30Z",
+      "updated_at": "2026-11-30T01:35:55Z",
+      "digest": "sha256:499e5d8f2bbaba273ec92845673c745deb2025ff4955ddb13d8c6e10631f0d80",
+      "workflow_run": {
+        "id": 46335680991,
+        "repository_id": 1456515809,
+        "head_repository_id": 1456515809,
+        "head_branch": "main",
+        "head_sha": "f3870b9bd64327f1df2837936d9616375221b0f1"
+      }
+    },
+    {
+      "id": 15339144389,
+      "name": "native-interop-Windows",
+      "size_in_bytes": 1799654,
+      "url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339144389",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339144389/zip",
+      "expired": false,
+      "created_at": "2026-11-30T01:36:04Z",
+      "expires_at": "2027-02-28T01:34:30Z",
+      "updated_at": "2026-11-30T01:36:04Z",
+      "digest": "sha256:6537d72755e2fa6350a9327b4402e542381151d396953c74ee26e2dadcd488a0",
+      "workflow_run": {
+        "id": 46335680991,
+        "repository_id": 1456515809,
+        "head_repository_id": 1456515809,
+        "head_branch": "main",
+        "head_sha": "f3870b9bd64327f1df2837936d9616375221b0f1"
+      }
+    }
+  ]
+}

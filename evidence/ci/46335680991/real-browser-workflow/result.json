@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "status": "passed",
+  "page_errors": [],
+  "desktop": [
+    1440,
+    1000
+  ],
+  "mobile": [
+    390,
+    844
+  ],
+  "actual_workflow": "Created native study, inspected rejection/retry, switched direction, checked erratum setup bytes, downloaded and independently verified report, inspected execution/source and dark legacy page",
+  "recording": "Automated hosted Chromium workflow, not manual development history or real secret handling"
+}

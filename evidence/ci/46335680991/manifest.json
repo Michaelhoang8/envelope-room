@@ -1,0 +1,596 @@
+{
+  "schema": 1,
+  "run_id": 46335680991,
+  "head_sha": "f3870b9bd64327f1df2837936d9616375221b0f1",
+  "retained_utc": "2026-11-30T01:38:51.240463+00:00",
+  "artifacts": [
+    {
+      "id": 15339419856,
+      "name": "native-interop-Linux",
+      "size_in_bytes": 1798214,
+      "url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339419856",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339419856/zip",
+      "expired": false,
+      "created_at": "2026-11-30T01:35:42Z",
+      "expires_at": "2027-02-28T01:34:30Z",
+      "updated_at": "2026-11-30T01:35:42Z",
+      "digest": "sha256:4ba186bef3b17adbf08540c103c8d60b01f33aded95e3dc9a93bf5e2cc339d1d",
+      "workflow_run": {
+        "id": 46335680991,
+        "repository_id": 1456515809,
+        "head_repository_id": 1456515809,
+        "head_branch": "main",
+        "head_sha": "f3870b9bd64327f1df2837936d9616375221b0f1"
+      }
+    },
+    {
+      "id": 15339293767,
+      "name": "real-browser-workflow",
+      "size_in_bytes": 940102,
+      "url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339293767",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339293767/zip",
+      "expired": false,
+      "created_at": "2026-11-30T01:35:55Z",
+      "expires_at": "2027-02-28T01:34:30Z",
+      "updated_at": "2026-11-30T01:35:55Z",
+      "digest": "sha256:499e5d8f2bbaba273ec92845673c745deb2025ff4955ddb13d8c6e10631f0d80",
+      "workflow_run": {
+        "id": 46335680991,
+        "repository_id": 1456515809,
+        "head_repository_id": 1456515809,
+        "head_branch": "main",
+        "head_sha": "f3870b9bd64327f1df2837936d9616375221b0f1"
+      }
+    },
+    {
+      "id": 15339144389,
+      "name": "native-interop-Windows",
+      "size_in_bytes": 1799654,
+      "url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339144389",
+      "archive_download_url": "https://api.github.com/repos/Michaelhoang8/envelope-room/actions/artifacts/15339144389/zip",
+      "expired": false,
+      "created_at": "2026-11-30T01:36:04Z",
+      "expires_at": "2027-02-28T01:34:30Z",
+      "updated_at": "2026-11-30T01:36:04Z",
+      "digest": "sha256:6537d72755e2fa6350a9327b4402e542381151d396953c74ee26e2dadcd488a0",
+      "workflow_run": {
+        "id": 46335680991,
+        "repository_id": 1456515809,
+        "head_repository_id": 1456515809,
+        "head_branch": "main",
+        "head_sha": "f3870b9bd64327f1df2837936d9616375221b0f1"
+      }
+    }
+  ],
+  "files": [
+    {
+      "file": "native-interop-Linux/altered-aad-oracle.json",
+      "bytes": 606,
+      "sha256": "9c840d421378a259578e4773b3ee0de45fd69e68369208d94f405e394656c8ec",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/altered-aad.json.gz",
+      "bytes": 108870,
+      "sha256": "1d013f25303d09c47a0507dc53c38dd73556f8dac8e736767c670dc125dbfcd9",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/altered-tag-oracle.json",
+      "bytes": 606,
+      "sha256": "4b24000f474d4d53d8b5b697705c0643dfddb87f98633fc8dc261ee75f48cbd6",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/altered-tag.json.gz",
+      "bytes": 108872,
+      "sha256": "9cf26eee67c2debd833fdbd460715c631e8d10daac6505c7453c805a3a6f49f0",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/cancel-before-commit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/kill-worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/out-of-order-oracle.json",
+      "bytes": 607,
+      "sha256": "5fd943e75ed21bb5203d322a9d4d5dcc2f485d871f0280953246c69a36402255",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/out-of-order.json.gz",
+      "bytes": 108867,
+      "sha256": "03291811bd68ab41049716bcae9e7dc531a9adaed6fe292de7aefe33899ee688",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/owner-eof.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/qualification.json",
+      "bytes": 17438,
+      "sha256": "6cfd2a472cadb5967be861e7b3a0cddb2b76de62bcd5c34d31875df5fc00f7ad",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/recovered-oracle.json",
+      "bytes": 599,
+      "sha256": "94d07eb02d857cbeb367d46fd45a6a03ec36b82f391666263197f12bd3d26a2b",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/recovered.json.gz",
+      "bytes": 108862,
+      "sha256": "7231dbb4599d3e64e7a8aa3cd73cacd75f72d3d2d65a76443edd705624a889de",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/restart-worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/same-context-replay-oracle.json",
+      "bytes": 614,
+      "sha256": "b93da89bbf81e64d3ae744da0ca413778c62e7c57d63711518fd1c7bed012d76",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/same-context-replay.json.gz",
+      "bytes": 108863,
+      "sha256": "81edb7b830fdd429b0e1aa37f1fc4b8d62a3365f1ee5fb478a4d1433f9bf5422",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/truncated-encapsulation-oracle.json",
+      "bytes": 615,
+      "sha256": "b5a841834b75d6e5615f5e5f4e23e523464786cd7115a81c2639bc4ed869d76d",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/truncated-encapsulation.json.gz",
+      "bytes": 102599,
+      "sha256": "7679dfe64746170c4ffded1001063ca32c3a9482081bc37a5d0fafac4d79a644",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m0-a1-oracle.json",
+      "bytes": 599,
+      "sha256": "93ad1a26b9f3c979ab7e1c6687bdd4879af0193867de74170239737ac4b153bd",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m0-a1.json.gz",
+      "bytes": 108319,
+      "sha256": "0d3d4052d621e697129f7384b1f5e238d18c622d7f70947ece474766dd788bb4",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m0-a3-oracle.json",
+      "bytes": 599,
+      "sha256": "1e77e98e5f386126079628a06d431ee6bf30e34d6d58c196989a3fc14c29845b",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m0-a3.json.gz",
+      "bytes": 108268,
+      "sha256": "1d51439902f9f6b6b68429fc565f0937461b88605bcd40652fefdaca666a2e9f",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m1-a1-oracle.json",
+      "bytes": 599,
+      "sha256": "93d46c8869328007918616210638ad57c3f56359de68ddccbe25a9323d1e769c",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m1-a1.json.gz",
+      "bytes": 108795,
+      "sha256": "a5a10790b95f623f5f9352c6537b6fe750cfeb07dc1670f15bf7bc0aafed9116",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m1-a3-oracle.json",
+      "bytes": 599,
+      "sha256": "129dd9203df4060364c8856d426a9cdc0615c36821b871a9b55295dcb9f0810f",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m1-a3.json.gz",
+      "bytes": 108641,
+      "sha256": "dacd9dd0c1306db1ee52c1e53153a45e5cfabae60ab69e5ebd6f8dde33cf55ec",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m2-a1-oracle.json",
+      "bytes": 599,
+      "sha256": "9cacb83fd8cffebf31c060a622446a0d4ad45fdfe10cfb544bc8b8896fe08203",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m2-a1.json.gz",
+      "bytes": 108529,
+      "sha256": "6e28b9417216d833627d62d02744e8b1651241ddbcbc1d4a69cc587c6aef334b",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m2-a3-oracle.json",
+      "bytes": 600,
+      "sha256": "6533ecfe76219a4cf2b406bd3fc777a27e03de2927e8d800a532b9c424ef1f95",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m2-a3.json.gz",
+      "bytes": 108579,
+      "sha256": "046678bd5fbac175d52777c59ba6247f35a74074917d6d1db751bb4c48dfa88b",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m3-a1-oracle.json",
+      "bytes": 599,
+      "sha256": "94d07eb02d857cbeb367d46fd45a6a03ec36b82f391666263197f12bd3d26a2b",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m3-a1.json.gz",
+      "bytes": 108777,
+      "sha256": "efde68fee05cb07264bf83f212c55cc6713685601a9ae9caa203ce03f7b999eb",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m3-a3-oracle.json",
+      "bytes": 600,
+      "sha256": "2d894d9b6a2c51eabda5fbb73d495f8fedcbe897649baab340d58df61fcd1612",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/vector-m3-a3.json.gz",
+      "bytes": 108767,
+      "sha256": "30257a4bffd8ae2a95cc6ec057947f46c76b6107bd36f8e79daef58ab034e986",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/wrong-info-oracle.json",
+      "bytes": 604,
+      "sha256": "633368013ea1baebfce1b6a032fd786123fbdbe0b04a78bf95aa8869cc5c55fd",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/wrong-info.json.gz",
+      "bytes": 105020,
+      "sha256": "1eda618d902ec805b3cd6f3c636ab0a011fcaeba9ba23b47609f08e5927ed66f",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/wrong-psk-oracle.json",
+      "bytes": 603,
+      "sha256": "034049618440280a41bc61c86359a8312396dcc6185b7f6615c355455fbfa797",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/wrong-psk.json.gz",
+      "bytes": 105019,
+      "sha256": "1969c6fdd7b19d9af13f5d0914f7f1adb6e374211ce609c3764d0c8b31896400",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/wrong-sender-oracle.json",
+      "bytes": 606,
+      "sha256": "de8429f6acf05fd4597848ab183da16fac7f01a6c5f241701d74c382982846cc",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "native-interop-Linux/wrong-sender.json.gz",
+      "bytes": 105020,
+      "sha256": "a7ae6cb65d1b324d1e2741250bd0b279611e4396557d495677091b2021589253",
+      "artifact_id": 15339419856
+    },
+    {
+      "file": "real-browser-workflow/mobile.png",
+      "bytes": 165389,
+      "sha256": "f5cfa6b1fa203fa7230f751a56d400088ae7191275a815a4531df08f696ea0a5",
+      "artifact_id": 15339293767
+    },
+    {
+      "file": "real-browser-workflow/oracle.json",
+      "bytes": 605,
+      "sha256": "b9bfa2e304ddf30b9f9206331e42161bc860380626c757f2436e2ca49fe11b28",
+      "artifact_id": 15339293767
+    },
+    {
+      "file": "real-browser-workflow/recording/58d37db0d67b9b6efe78123d71bff7f5.webm",
+      "bytes": 311245,
+      "sha256": "40c1db57288fd76dce51cfa8f5f658cf3bbdc7c786d5666ae184becf396ac192",
+      "artifact_id": 15339293767
+    },
+    {
+      "file": "real-browser-workflow/recovered-message.png",
+      "bytes": 179985,
+      "sha256": "7c1e8846f2d45b910d95ea3d76883298aecec88b9f17ded3c3520aa76ab3bed3",
+      "artifact_id": 15339293767
+    },
+    {
+      "file": "real-browser-workflow/rejected.png",
+      "bytes": 127661,
+      "sha256": "42cd3776c31caed4e31f02225abc1c8924f3b8a31eb53bd3154e54f412077304",
+      "artifact_id": 15339293767
+    },
+    {
+      "file": "real-browser-workflow/result.json",
+      "bytes": 461,
+      "sha256": "2da9414dbc74c452a241c4d801e69d540ee42899d27632b9c07dcbb5577b2990",
+      "artifact_id": 15339293767
+    },
+    {
+      "file": "real-browser-workflow/server.log",
+      "bytes": 38,
+      "sha256": "79d3c6dc512f96bef67585de7ea443698dcbdf39d9d1d8ddff7b9d03a9ba23f0",
+      "artifact_id": 15339293767
+    },
+    {
+      "file": "real-browser-workflow/study.json",
+      "bytes": 377686,
+      "sha256": "63611c7f2cd199c1ac0d1552f0e319b0bcdb1de12dca06e00241971987399ebd",
+      "artifact_id": 15339293767
+    },
+    {
+      "file": "real-browser-workflow/workspace/owner.lock",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "artifact_id": 15339293767
+    },
+    {
+      "file": "real-browser-workflow/workspace/studies.sqlite",
+      "bytes": 397312,
+      "sha256": "0060ee9834f102cd6fe45dc94bc2ce9e15ee3a8dbc44032a06170b33727fed34",
+      "artifact_id": 15339293767
+    },
+    {
+      "file": "native-interop-Windows/altered-aad-oracle.json",
+      "bytes": 606,
+      "sha256": "72c2bb2da5668d626dac0bf9303d8d31d72b7490a28880901fb44181bfa3e688",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/altered-aad.json.gz",
+      "bytes": 108875,
+      "sha256": "66bee28ed9bd590f0c8e4d9afe0a4060563b1097af7b53f84648f94cac5b1e22",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/altered-tag-oracle.json",
+      "bytes": 606,
+      "sha256": "232ef15535c694b68ddb5916fd7d839d8a6325ba5a3b987c1afbc1d2831be0fa",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/altered-tag.json.gz",
+      "bytes": 108876,
+      "sha256": "891f9e49acf06decbeddea324610257806795600fe40c6c94567e91aca62cc38",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/cancel-before-commit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/kill-worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/out-of-order-oracle.json",
+      "bytes": 607,
+      "sha256": "bed805760b367ff5335cd70acfd44fa61f4eb03db0c4d80f73cff7844025ff0c",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/out-of-order.json.gz",
+      "bytes": 108876,
+      "sha256": "f6a729adfc2c1b3345b0cae3e17f91365faa4125ad920185dfb1d01297d088e3",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/owner-eof.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/qualification.json",
+      "bytes": 17470,
+      "sha256": "951899acdb10ce86de8cdff8c3234ef53e287debe26679a24a08a950e32a1350",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/recovered-oracle.json",
+      "bytes": 599,
+      "sha256": "6f334100bf12f1f553bcd1c8ef31fcbce39974d17a21f3c284c1218ad00c309a",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/recovered.json.gz",
+      "bytes": 108871,
+      "sha256": "f1af52a2fa7e22bfc9f460bac0ed536113524bd25b70142d771f191f41d71c95",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/restart-worker.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/same-context-replay-oracle.json",
+      "bytes": 614,
+      "sha256": "c6d9925032262424d61aa8ae5a302b39d3dd57fcfe434ced5451f33aaa428034",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/same-context-replay.json.gz",
+      "bytes": 108874,
+      "sha256": "5e29d7fd2a4e7e44eb79afe6648af240e6edc25cbb7f784b08c81ebacf545693",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/truncated-encapsulation-oracle.json",
+      "bytes": 615,
+      "sha256": "163fe37dc53b5ca2d4c591b4e8f39e4bb54b49d1c4db01de15d4099c980d2338",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/truncated-encapsulation.json.gz",
+      "bytes": 102600,
+      "sha256": "b20a271c4495e70ea9ff5c6c7e6f88022adc8e58731735161fb95cb0d0cc2019",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m0-a1-oracle.json",
+      "bytes": 599,
+      "sha256": "9bd3846ce72634ebdd34ab1ba612d3759740e3257c5fd7b73e43c7b48bbcd4b0",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m0-a1.json.gz",
+      "bytes": 108317,
+      "sha256": "074d89227c574f4d242880b667be046c417914b1e7f815060b2ecab648745f67",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m0-a3-oracle.json",
+      "bytes": 599,
+      "sha256": "9cc4ab6294a3b1d9818fc2dd2749fe76c3199a880f0aed7661352a9f05a061e3",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m0-a3.json.gz",
+      "bytes": 108274,
+      "sha256": "d576526d3a904b64f7407dc9a0e0155f73b8ea3ab9630b0a71f84f148763f8e9",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m1-a1-oracle.json",
+      "bytes": 599,
+      "sha256": "d8f483de719c5d02836aef51c8be7f9bfc6aab79e782466d04ec4a46035a566e",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m1-a1.json.gz",
+      "bytes": 108793,
+      "sha256": "3adae2129fbcb271bb4b3950f2b2048cc90c961f229162055f1451c13b03a14d",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m1-a3-oracle.json",
+      "bytes": 599,
+      "sha256": "42d590e3996905623a0bf4756f5d3ff6d6e5638d029040c51c5a50331a850dec",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m1-a3.json.gz",
+      "bytes": 108646,
+      "sha256": "cd7f7bdd56cf9e431f8821e7c6b887d3cd0ae53dc54faa0804e89785bd27cd2f",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m2-a1-oracle.json",
+      "bytes": 599,
+      "sha256": "c5309ac9a08ac82bb0e31846b6f31ce48bc85d50b4ce7c7a7b20ad3dce972b26",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m2-a1.json.gz",
+      "bytes": 108529,
+      "sha256": "fef2a6160a827369117f1d72638124886add75b24ac3dfab34fd64cdd453b203",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m2-a3-oracle.json",
+      "bytes": 600,
+      "sha256": "04c7aa50a8d606e46961d7be7c6aa38e92cff691bad7dee420407bfcd83725c3",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m2-a3.json.gz",
+      "bytes": 108577,
+      "sha256": "c87d9a7eb4a84a138eec42238d76bf13b1dd6fa887ccef6aed6fb277624cd66d",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m3-a1-oracle.json",
+      "bytes": 599,
+      "sha256": "6f334100bf12f1f553bcd1c8ef31fcbce39974d17a21f3c284c1218ad00c309a",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m3-a1.json.gz",
+      "bytes": 108783,
+      "sha256": "36a3f41e56f36e2ea4ccac05583abde7066ac7893e538271012e1d4f93573433",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m3-a3-oracle.json",
+      "bytes": 600,
+      "sha256": "61f0679faf537009278ea28634605949979605a2e4e7974d3827019413be0042",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/vector-m3-a3.json.gz",
+      "bytes": 108772,
+      "sha256": "638250d88b8f639c4470469d38da9f3a291c72fb7b19632fcf18c0cd7de108ca",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/wrong-info-oracle.json",
+      "bytes": 604,
+      "sha256": "5e50ec5bb3de49ec26447f704817ef1e865a50ff014002e0de08dae273a6db1d",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/wrong-info.json.gz",
+      "bytes": 105024,
+      "sha256": "c710c4135facede02055155454c47a09251883824ae07b5e271ab8dde333decb",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/wrong-psk-oracle.json",
+      "bytes": 603,
+      "sha256": "88700b3af48dc59df10cd86c8120221820711e06ac286111d0cbd59013aad469",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/wrong-psk.json.gz",
+      "bytes": 105021,
+      "sha256": "dfc82f61296ed0b30650920376fb34c706e7dda4dcdc595ca914ebf64b4b1510",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/wrong-sender-oracle.json",
+      "bytes": 606,
+      "sha256": "baa2f005f4d166f4f1a319908a99c0b3783ac00453c02c9cc9a9d41c6532bfba",
+      "artifact_id": 15339144389
+    },
+    {
+      "file": "native-interop-Windows/wrong-sender.json.gz",
+      "bytes": 105016,
+      "sha256": "6b521830eaf56032bdef5f3198f810365e50c2afa1bb7e75e5646b7f9afea74f",
+      "artifact_id": 15339144389
+    }
+  ],
+  "scope": "Complete original extracted GitHub artifact files copied byte for byte. Parent downloaded ZIPs through the GitHub connector and verified archive digests; individual retained file hashes computed here. No native study is regenerated."
+}
