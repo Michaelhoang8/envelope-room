@@ -101,10 +101,8 @@ Only the stated HPKE profile is covered. This is neither a general implementatio
 
 SQLite publishes a complete report atomically. After an interrupted attempt, native computation may run again; the project does not claim exactly-once execution. The workspace is trusted local storage, and the loopback service is not a hardened multi-user deployment.
 
-[Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Provenance and licences](docs/PROVENANCE.md) · [Interview guide](docs/INTERVIEW.md)
+[Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Provenance and licences](docs/PROVENANCE.md)
 
 ## Job reference and original project
-
-The rebuild maps to 1Password's indexed **Junior Developer, Data Security** posting: shared cryptographic libraries, specifications, tests and debugging, with Rust/Go as useful experience. The primary Ashby URL returned 404 at verification, while its indexed employer text remained available. Current applications were **not established**. This is an independent portfolio project, with no employer affiliation or employment claim. [Exact source status and mapping](docs/job-source.json).
 
 The original browser AES-GCM/PBKDF2 envelope implementation and its tests remain in [legacy/](legacy/README.md), available through the **Legacy** link. Its cryptographic engine is preserved; its presentation uses the current dark palette and bundled fonts. The original screenshot in that directory is historical, not a capture of this rebuild.

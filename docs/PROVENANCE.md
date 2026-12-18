@@ -21,5 +21,3 @@ Syne and Victor Mono were downloaded from a pinned Google Fonts repository revis
 ## Build provenance
 
 [Windows portable Rust provenance](../evidence/toolchains/windows-rust.json) records official `static.rust-lang.org` component URLs and verified SHA-256 values. The local build reused an existing owned Go toolchain and LLVM-MinGW linker; no global toolchain configuration was changed. Every retained study includes actual Cargo/Rustc/Go versions, adapter source hashes and executable hashes. Hosted builds use their own pinned tools and therefore produce distinct method identities.
-
-The [job reference](job-source.json) is a paraphrased source/mapping record, not copied employer-owned project material. The project is not affiliated with 1Password, CFRG, IETF, the Rust hpke authors or Cloudflare.
