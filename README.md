@@ -103,6 +103,6 @@ SQLite publishes a complete report atomically. After an interrupted attempt, nat
 
 [Architecture](docs/ARCHITECTURE.md) · [Runbook](docs/RUNBOOK.md) · [Provenance and licences](docs/PROVENANCE.md)
 
-## Job reference and original project
+## Original project
 
 The original browser AES-GCM/PBKDF2 envelope implementation and its tests remain in [legacy/](legacy/README.md), available through the **Legacy** link. Its cryptographic engine is preserved; its presentation uses the current dark palette and bundled fonts. The original screenshot in that directory is historical, not a capture of this rebuild.
