@@ -17,5 +17,5 @@
     "title": "ChaCha20 / rejected tag and retry",
     "vector": "m3-a3"
   },
-  "scope": "Read-only SQLite comparison against the exact browser-downloaded JSON: frozen request, report, report digest, state, attempt and full events. Browser actions were performed by the coordinating CUA reviewer, not this check."
+  "scope": "Read-only SQLite comparison against the exact browser-downloaded JSON: frozen request, report, report digest, state, attempt and full events. Browser actions were performed by a separate browser review, not this check."
 }

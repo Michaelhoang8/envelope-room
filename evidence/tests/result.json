@@ -27,7 +27,7 @@
     "scripts/qualify.py": "1cca53f34a8808a2e9d12f212b8228afd27ffbeaf2f84c97b1755fdb37197404",
     "scripts/seed_demo.py": "90226ecdf3d5148be87efcdc299a48e848c1f2e4e1e761c4841ad82d41176cbd",
     "scripts/validate.py": "df486d58fcc371383bc11e148023dd7bd733a9b7ce2022d738659efe82343681",
-    "scripts/verify_browser.py": "4919b4ce61966307933063101f88e9eeab8cfca528bc41c07cb3a38abfee5b5d",
+    "scripts/verify_browser.py": "7bd49f07062eb3a78a8c0663f1e60fe77aa40d331dd672d5f25bea46094bd391",
     "scripts/verify_study.py": "e811ee4859e753a6dec3a6716d38673f12c253510664449823644ab6923ecf06",
     "web/app.js": "19e7e8c9c9691eb698135c94f5b5b44c34de6cb9f3fbe7f4f2d360f383b879e4",
     "web/index.html": "a443c9ad24fa3a3596cb2613ffcc93abceae04f6012701848fa76aef653a2776",

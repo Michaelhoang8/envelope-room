@@ -91,7 +91,7 @@ The retained Windows qualification contains **16 complete native studies**, one 
 
 Windows and Linux native qualification plus the hosted Chromium walkthrough all passed in [run 46335680991](https://github.com/Michaelhoang8/envelope-room/actions/runs/46335680991), source `f3870b9bd64327f1df2837936d9616375221b0f1`. The separate legacy workflow also passed its three jobs. [Retained CI evidence and scope](docs/CI.md) includes all original artifacts and an independent recheck of 35 study files.
 
-[Actual hosted recording — MP4](evidence/ci/46335680991/hosted-workflow.mp4) · [Original WebM](evidence/ci/46335680991/real-browser-workflow/recording/58d37db0d67b9b6efe78123d71bff7f5.webm). This is the complete 3.52-second automated workflow recording at its original speed, not footage of manual development. Local CUA screenshots above are separate actual review evidence.
+[Actual hosted recording — MP4](evidence/ci/46335680991/hosted-workflow.mp4) · [Original WebM](evidence/ci/46335680991/real-browser-workflow/recording/58d37db0d67b9b6efe78123d71bff7f5.webm). This is the complete 3.52-second automated workflow recording at its original speed, not footage of manual development. Local browser screenshots above are separate actual review evidence.
 
 ## Design and limits
 

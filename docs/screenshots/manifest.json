@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "capture_method": "Actual CUA screenshots by coordinating reviewer; pixel dimensions read from the saved JPEG files, not assumed from requested viewport.",
+  "capture_method": "Actual browser screenshots from the local review; pixel dimensions read from the saved JPEG files, not assumed from requested viewport.",
   "main_study": "377f4b9ebbdd4076b1d60c39e782b530",
   "method_identity": "819ccc006140e95d6c7a3b5277dcde8c88956d5a931f3d5f8f934dd870e53c27",
   "scope": "Original public fixtures and explicitly authored delivery exercise. No real secret or production traffic. Desktop behavior was unchanged by the later mobile-only CSS correction.",

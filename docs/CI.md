@@ -18,7 +18,7 @@ Both files contain **88 frames, 800 × 554 pixels, 3.52 seconds**, with identica
 
 ## Original hosted screenshots
 
-These images are separate from the ten parent CUA screenshots in the README. They are unchanged files from the actual hosted browser job.
+These images are separate from the ten browser screenshots in the README. They are unchanged files from the actual hosted browser job.
 
 ![Hosted rejected delivery](../evidence/ci/46335680991/real-browser-workflow/rejected.png)
 

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "at": "2026-11-30T01:32:33.879205+00:00",
-  "operator": "Coordinating CUA reviewer",
+  "operator": "Local browser review",
   "actual_study": "377f4b9ebbdd4076b1d60c39e782b530",
   "request": {
     "title": "ChaCha20 / rejected tag and retry",

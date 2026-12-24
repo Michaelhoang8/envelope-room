@@ -1,4 +1,4 @@
-"""Hosted-only real Chromium workflow. Local browser verification belongs to CUA."""
+"""Hosted-only real Chromium workflow. Local browser verification is done separately."""
 
 import json
 import os
@@ -9,7 +9,7 @@ import urllib.request
 from pathlib import Path
 
 if os.environ.get("CI") != "true":
-    raise SystemExit("Hosted CI only; use CUA for local browser QA.")
+    raise SystemExit("Hosted CI only; use a local browser for QA.")
 
 from playwright.sync_api import expect, sync_playwright
 
