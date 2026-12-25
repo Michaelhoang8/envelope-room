@@ -9,8 +9,9 @@ ROOT = Path(__file__).resolve().parent
 ASSETS = {'/worker.js': ('worker.js', 'text/javascript'), '/': ('index.html', 'text/html'), '/style.css': ('style.css', 'text/css'),
           '/app.js': ('app.js', 'text/javascript'), '/core.js': ('core.js', 'text/javascript')}
 ASSETS.update({
-    '/fonts/Syne.ttf': ('../web/fonts/Syne.ttf', 'font/ttf'),
-    '/fonts/VictorMono.ttf': ('../web/fonts/VictorMono.ttf', 'font/ttf'),
+    '/fonts/Alegreya.woff2': ('../web/fonts/Alegreya.woff2', 'font/woff2'),
+    '/fonts/AlegreyaBold.woff2': ('../web/fonts/AlegreyaBold.woff2', 'font/woff2'),
+    '/fonts/Fell.woff2': ('../web/fonts/Fell.woff2', 'font/woff2'),
 })
 
 
