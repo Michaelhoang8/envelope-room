@@ -8,18 +8,18 @@ const state = {
   historyRevision: 0,
   initialized: false,
 };
-const modes = ["Base", "PSK", "Auth", "AuthPSK"];
+const modes = ["Just the reader’s key", "A shared password too", "The sender’s key too", "All three"];
 const suites = { 1: "AES-128-GCM", 3: "ChaCha20-Poly1305" };
 const scenarios = {
-  clean: "Unmodified sequence",
-  "altered-tag": "Altered tag + retry",
-  "altered-aad": "Altered AAD + retry",
-  "out-of-order": "Early delivery + retry",
-  "same-context-replay": "Same-context replay",
-  "wrong-info": "Wrong setup info",
-  "wrong-psk": "Wrong preshared key",
-  "wrong-sender": "Wrong sender public key",
-  "truncated-encapsulation": "Truncated encapsulation",
+  clean: "Nothing goes wrong",
+  "altered-tag": "The seal gets changed",
+  "altered-aad": "The outside gets changed",
+  "out-of-order": "A message arrives early",
+  "same-context-replay": "The same one arrives twice",
+  "wrong-info": "They don’t agree on what it’s for",
+  "wrong-psk": "Wrong shared password",
+  "wrong-sender": "It’s from someone else",
+  "truncated-encapsulation": "A piece is missing",
 };
 const escape = (value) =>
   String(value).replace(
@@ -121,10 +121,10 @@ async function history(autoselect) {
     ? rows
         .map(
           (row) =>
-            `<button class="history-row" data-study="${row.id}"><strong>${escape(row.request.title)}</strong><span>${escape(scenarios[row.request.scenario])} · ${escape(row.state)} · ${time(row.created)}</span></button>`,
+            `<button class="history-row" data-study="${row.id}"><strong>${escape(row.request.title)}</strong><span>${escape(scenarios[row.request.scenario])}, ${escape(row.state)}, ${time(row.created)}</span></button>`,
         )
         .join("")
-    : "<p>No studies in this workspace.</p>";
+    : "<p>Nothing yet.</p>";
   $("#history-list")
     .querySelectorAll("[data-study]")
     .forEach((button) =>
@@ -147,7 +147,7 @@ $("#history-open").addEventListener("click", () => {
 });
 async function selectStudy(id) {
   const revision = ++state.revision;
-  $("#notice").textContent = "Loading study…";
+  $("#notice").textContent = "Loading…";
   const study = await api(`/api/studies/${id}`);
   if (revision !== state.revision) return;
   state.study = study;
@@ -232,9 +232,9 @@ function render() {
   $("#study-title").textContent = config.title;
   $("#study-status").textContent = study.state;
   $("#study-status").dataset.state = study.state;
-  $("#attempt-label").textContent = `Attempt ${study.attempt}`;
+  $("#attempt-label").textContent = study.attempt > 1 ? `Try ${study.attempt}` : "";
   $("#suite-label").textContent =
-    `${modes[Number(config.vector[1])]} / X25519 · HKDF-SHA256`;
+    modes[Number(config.vector[1])];
   $("#download").hidden = !study.report;
   $("#download").href = `/api/studies/${study.id}?download=1`;
   $("#cancel").hidden = !running || Boolean(study.cancel_requested);
@@ -242,20 +242,20 @@ function render() {
   $("#workbench").hidden = !study.report;
   if (!study.report) {
     $("#empty p").textContent = running
-      ? "Executing owned Rust and Go adapters…"
-      : "This study has no published result.";
+      ? "Running Rust and Go…"
+      : "This one has no result.";
     $("#empty .secondary").textContent =
       study.error ||
       (study.cancel_requested
-        ? "Cancellation requested."
-        : "Only a complete verified result is published.");
+        ? "Stopping…"
+        : "The result shows up when it’s completely done.");
     $("#empty-new").hidden = running;
     return;
   }
   $("#context-mode").textContent = modes[Number(config.vector[1])];
   $("#context-aead").textContent = suites[config.vector[4]];
   $("#context-source").textContent =
-    `CFRG vector ${study.report.source_vector_index}`;
+    `Official example ${study.report.source_vector_index}`;
   $("#context-scenario").textContent = scenarios[config.scenario];
   renderDelivery();
   renderEvidence();
@@ -276,7 +276,7 @@ function readable(hex) {
       Uint8Array.from(hex.match(/../g), (x) => parseInt(x, 16)),
     );
   } catch {
-    return "Binary data · inspect hexadecimal bytes";
+    return "Not text. See the bytes below.";
   }
 }
 function renderDelivery() {
@@ -290,27 +290,27 @@ function renderDelivery() {
     receive.response.implementation ||
     (path.receiver === "rust" ? "rust-hpke/0.15.2" : "circl/1.6.5");
   $("#message-index").textContent = rejectedInput
-    ? "Context not created"
+    ? "Never got that far"
     : `${attempt.source_sequence + 1} of 257`;
-  $("#sender-check").textContent = "257 ciphertexts + 3 exporters match source";
+  $("#sender-check").textContent = "All 257 messages match the official answers";
   $("#delivery-label").textContent = rejectedInput
-    ? "Input boundary"
-    : `Delivery ${state.position + 1} of ${count}`;
+    ? "At the door"
+    : `Message ${state.position + 1} of ${count}`;
   $("#wire-status").textContent = rejectedInput
-    ? "Rejected before setup"
+    ? "Turned away"
     : rejected
-      ? "Authentication failed"
-      : "Authenticated";
+      ? "Didn’t open"
+      : "Opened";
   $(".wire").dataset.rejected = String(rejected);
   $(".receiver").dataset.rejected = String(rejected);
   $("#mutation-label").textContent = rejectedInput
-    ? "31-byte encapsulation; 32 required"
+    ? "31 bytes arrived. It needs 32."
     : attempt.mutation === "none"
-      ? "Unmodified wire message"
-      : `Authored exercise: ${attempt.mutation}`;
+      ? "Arrived just as it was sent"
+      : `Changed on purpose: ${attempt.mutation}`;
   const sequence = step?.sequence_before || 0;
   $("#nonce").textContent = rejectedInput
-    ? "No nonce established"
+    ? "No number yet"
     : (BigInt("0x" + report.reference.base_nonce) ^ BigInt(sequence))
         .toString(16)
         .padStart(24, "0");
@@ -318,18 +318,18 @@ function renderDelivery() {
     ? "—"
     : `${step.sequence_before} → ${step.sequence_after}`;
   $("#plaintext-state").textContent = rejected
-    ? "None"
+    ? "Nothing"
     : `${step.data.length / 2} bytes`;
   $("#receiver-check").textContent = rejectedInput
     ? receive.response.error
     : rejected
-      ? "No plaintext returned; success count unchanged"
-      : "Plaintext matches the published message";
+      ? "It got nothing, and the count stays where it was"
+      : "Exactly what was sent";
   const failed =
     receive.response.steps?.filter((s) => s.status !== "opened").length || 0;
   $("#sequence-summary").textContent = rejectedInput
-    ? "Input rejected before any open"
-    : `${count - failed} opened · ${failed} rejected`;
+    ? "Turned away before opening any"
+    : `${count - failed} opened, ${failed} didn’t`;
   $("#overview").innerHTML = Array.from(
     { length: count },
     (_, i) =>
@@ -338,8 +338,8 @@ function renderDelivery() {
   $("#overview").setAttribute(
     "aria-label",
     rejectedInput
-      ? "Input rejected before processing"
-      : `${count} deliveries: ${count - failed} opened, ${failed} rejected; selected delivery ${state.position + 1}`,
+      ? "Turned away"
+      : `${count} messages: ${count - failed} opened, ${failed} didn’t. You’re on ${state.position + 1}.`,
   );
   $("#cursor").max = count - 1;
   $("#cursor").value = state.position;
@@ -352,17 +352,17 @@ function renderDelivery() {
     ? report.reference.enc
     : send.response.steps[attempt.source_sequence].data;
   $("#byte-title").textContent = rejectedInput
-    ? "Encapsulation bytes"
-    : "Wire bytes";
+    ? "The piece sent along"
+    : "The locked message";
   $("#cipher-length").textContent = `${wire.length / 2} bytes`;
   $("#cipher-bytes").innerHTML = byteCells(wire, reference, !rejectedInput);
   $("#reference-bytes").innerHTML = byteCells(reference, null, !rejectedInput);
   $("#aad-text").textContent = rejectedInput
-    ? "Not processed"
+    ? "Never looked at"
     : readable(attempt.aad);
   $("#aad-hex").textContent = rejectedInput ? "" : attempt.aad;
   $("#plaintext-text").textContent = rejected
-    ? "No plaintext returned"
+    ? "Nothing"
     : readable(step.data);
   $("#plaintext-text").classList.toggle("withheld", rejected);
   $("#plaintext-hex").textContent = rejected ? "" : step.data;
@@ -408,13 +408,13 @@ $("#first-failure").addEventListener("click", () => {
 $("#evidence-toggle").addEventListener("click", (event) => {
   const expanded = event.currentTarget.getAttribute("aria-expanded") !== "true";
   event.currentTarget.setAttribute("aria-expanded", String(expanded));
-  event.currentTarget.textContent = expanded ? "Hide checks" : "Show checks";
+  event.currentTarget.textContent = expanded ? "Hide it" : "Show it";
   $("#execution-detail").hidden = !expanded;
 });
 function renderEvidence() {
   const report = state.study.report;
   $("#call-table").innerHTML =
-    `<table><thead><tr><th>Owned process</th><th>Result</th><th>Elapsed</th><th>Request SHA-256</th></tr></thead><tbody>${Object.entries(
+    `<table><thead><tr><th>Program</th><th>Result</th><th>Took</th><th>Fingerprint</th></tr></thead><tbody>${Object.entries(
       report.calls,
     )
       .map(
@@ -423,7 +423,7 @@ function renderEvidence() {
       )
       .join(
         "",
-      )}</tbody></table><p class="secondary">Elapsed time includes local process startup and JSON handling. These are execution observations, not cross-language performance claims.</p>`;
+      )}</tbody></table><p class="secondary">The time includes starting the program. It isn’t a race between languages.</p>`;
   $("#events").innerHTML = state.study.events
     .map(
       (event) =>
@@ -431,7 +431,7 @@ function renderEvidence() {
     )
     .join("");
   $("#method-note").textContent =
-    `Captured method ${report.method_identity}${report.method_identity === state.catalog.method_identity ? " · current executor" : " · earlier captured method"}. Complete native requests and outputs are in the export.`;
+    "Everything each program was given and gave back is in the download.";
 }
 function sourceRow(label, value) {
   return `<div class="source-row"><dt>${escape(label)}</dt><dd>${escape(value)}</dd></div>`;
@@ -439,14 +439,14 @@ function sourceRow(label, value) {
 $("#setup-open").addEventListener("click", () => {
   const { report, send, receive } = current();
   $("#setup-content").innerHTML =
-    `<p class="fixture-note">Published fixture keys only. The original source bytes are retained unchanged.</p><dl>${sourceRow("Recipient public key", send.request.pk_r)}${sourceRow("Encapsulated ephemeral public key", send.response.enc)}${sourceRow("Sender info", send.request.info)}${sourceRow("Receiver info", receive.request.info)}${sourceRow("Original recipient private serialization", report.reference.private_original)}${sourceRow("Clamped form — RFC erratum 7121", report.reference.private_clamped)}${sourceRow("Observed receiver private serialization", receive.response.recipient_private_serialized || "Context was not created")}</dl><p class="secondary">Rust serializes the clamped X25519 private key. CIRCL preserves the supplied bytes. Both produce the published recipient public key and matching cryptographic results. This display does not modify the original vectors.</p><a href="https://www.rfc-editor.org/errata/eid7121" target="_blank" rel="noreferrer">Verified erratum 7121</a>`;
+    `<p class="fixture-note">These are public test keys.</p><dl>${sourceRow("The reader’s public key", send.request.pk_r)}${sourceRow("The key made just for this", send.response.enc)}${sourceRow("What the sender says it’s for", send.request.info)}${sourceRow("What the reader says it’s for", receive.request.info)}${sourceRow("The reader’s private key, as published", report.reference.private_original)}${sourceRow("The same key, tidied the way the standard’s correction says", report.reference.private_clamped)}${sourceRow("What the reader’s library shows", receive.response.recipient_private_serialized || "It never got that far")}</dl><p class="secondary">Rust shows the tidied key and Go shows the one it was given. They look different, but both open the same messages.</p><a href="https://www.rfc-editor.org/errata/eid7121" target="_blank" rel="noreferrer">The correction to the standard</a>`;
   openDialog("#setup-dialog");
 });
 $("#source-open").addEventListener("click", () => {
   if (!state.catalog) return;
   const source = state.catalog.source;
   $("#source-content").innerHTML =
-    `<p>Finalized CFRG HPKE test vectors, pinned by RFC 9180 Appendix A. Eight of 128 vectors are selected: X25519, HKDF-SHA256, two AEADs and all four modes.</p><dl>${sourceRow("Pinned commit", source.commit)}${sourceRow("Original SHA-256", source.original_sha256)}${sourceRow("Selection", "8 vectors · 2,056 sequential encryptions · 24 exporter values")}${sourceRow("Fixture ownership", "Keys, PSKs, entropy and messages are public test data.")}</dl><p>Same-context replay can fail because the expected sequence changed. Creating a fresh HPKE context does not provide application replay protection. Authentication modes do not establish sender identity by themselves or protect against a malicious recipient.</p><p class="secondary">The restricted profile and two-library agreement do not establish complete RFC compliance, implementation audit, timing resistance or production suitability. Source material retains its IETF/IRTF contribution and Trust Legal Provisions notices, separately from the app licence.</p><div class="source-links"><a href="https://www.rfc-editor.org/rfc/rfc9180.html" target="_blank" rel="noreferrer">RFC 9180</a><a href="https://github.com/cfrg/draft-irtf-cfrg-hpke/tree/${source.commit}" target="_blank" rel="noreferrer">Pinned source</a><a href="https://www.rfc-editor.org/rfc/inline-errata/rfc9180.html" target="_blank" rel="noreferrer">Verified errata</a></div>`;
+    `<p>These are the official test messages for the HPKE standard, RFC 9180. This uses 8 of the 128 sets.</p><dl>${sourceRow("Version", source.commit)}${sourceRow("Fingerprint", source.original_sha256)}${sourceRow("How many", "2,056 messages")}${sourceRow("Keys", "All of them are public. Never use them for anything real.")}</dl><p>A copied message fails because the reader has already used that number. If the reader starts over from the beginning, though, old messages would open again. An app has to guard against that itself.</p><p class="secondary">Two libraries agreeing is a good sign, but it isn’t a security review.</p><div class="source-links"><a href="https://www.rfc-editor.org/rfc/rfc9180.html" target="_blank" rel="noreferrer">RFC 9180</a><a href="https://github.com/cfrg/draft-irtf-cfrg-hpke/tree/${source.commit}" target="_blank" rel="noreferrer">The test messages</a><a href="https://www.rfc-editor.org/rfc/inline-errata/rfc9180.html" target="_blank" rel="noreferrer">Corrections</a></div>`;
   openDialog("#source-dialog");
 });
 try {

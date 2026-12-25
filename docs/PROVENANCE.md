@@ -6,7 +6,7 @@ The authoritative protocol is [RFC 9180](https://www.rfc-editor.org/rfc/rfc9180.
 
 [Manifest](../sources/manifest.json) records the exact URL, compressed hash, original hash and eight selected indices. All 128 source vectors are retained; only the X25519/HKDF-SHA256 subset with AEAD identifiers 1 and 3 is executed. The snapshot is source material, not observed production traffic. Delivery mutations and process-failure schedules are explicitly authored fixtures.
 
-[Independent source review](../evidence/vector-source-review.json) recomputed all 2,056 nonce/index relations across the selected vectors and identified 20 unclamped serialized private keys. Original bytes are preserved. [Verified erratum 7121](https://www.rfc-editor.org/errata/eid7121) changes the displayed X25519 serialized private keys to clamped form. The workbench compares that representation explicitly and compares all cryptographic outputs byte for byte.
+A separate review recomputed all 2,056 nonce/index relations across the selected vectors and identified 20 unclamped serialized private keys. Original bytes are preserved. [Verified erratum 7121](https://www.rfc-editor.org/errata/eid7121) changes the displayed X25519 serialized private keys to clamped form. The workbench compares that representation explicitly and compares all cryptographic outputs byte for byte.
 
 The review records eight published errata: six Verified (6941, 7121, 7790, 7932, 7934, 7937) and two Held for Document Update (7251, 7933). These statuses are distinct; the app does not quietly rewrite the source according to every submitted correction. [Erratum 7790](https://www.rfc-editor.org/errata/eid7790) excludes Insider-Auth security, which is not claimed here. The [RFC Editor's inline rendering](https://www.rfc-editor.org/rfc/inline-errata/rfc9180.html) is informative; the base RFC and individual errata remain the references.
 
@@ -16,7 +16,7 @@ Original CFRG [LICENSE](../sources/notices/CFRG-LICENSE.md), [CONTRIBUTING](../s
 
 Rust hpke is MIT OR Apache-2.0; CIRCL is BSD-3-Clause. Their pinned dependency lockfiles and retained notices identify the libraries used. Transitive dependency licences remain their own; the application licence does not override them. No native binaries or full dependency trees are redistributed in Git.
 
-Syne and Victor Mono were downloaded from a pinned Google Fonts repository revision. [Font manifest and notices](../web/fonts/manifest.json) retain original sources and hashes; both use the SIL Open Font License. The interface loads these bundled files locally.
+Fell, Alegreya Sans and Caveat are used under the SIL Open Font License. The licence files are beside the fonts.
 
 ## Build provenance
 

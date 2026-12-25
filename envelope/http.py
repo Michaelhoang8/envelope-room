@@ -145,8 +145,9 @@ class Handler(BaseHTTPRequestHandler):
                 "/": ROOT / "web/index.html",
                 "/app.js": ROOT / "web/app.js",
                 "/style.css": ROOT / "web/style.css",
-                "/fonts/Syne.ttf": ROOT / "web/fonts/Syne.ttf",
-                "/fonts/VictorMono.ttf": ROOT / "web/fonts/VictorMono.ttf",
+                "/fonts/Fell.woff2": ROOT / "web/fonts/Fell.woff2",
+                "/fonts/Alegreya.woff2": ROOT / "web/fonts/Alegreya.woff2",
+                "/fonts/AlegreyaBold.woff2": ROOT / "web/fonts/AlegreyaBold.woff2",
                 "/legacy/": ROOT / "legacy/index.html",
             }
             for name in ("app.js", "core.js", "worker.js", "style.css"):

@@ -3,39 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Envelope Room — HPKE interoperability</title>
+    <title>Envelope Room</title>
     <link rel="stylesheet" href="/style.css" />
     <script type="module" src="/app.js"></script>
   </head>
   <body>
     <header class="masthead">
       <a href="/" class="wordmark">Envelope<br /><span>Room</span></a>
-      <p class="header-label">HPKE / RFC 9180<br />Public fixture workbench</p>
+      <p class="header-label"></p>
       <nav aria-label="Workbench">
-        <button id="history-open">History</button
-        ><button id="source-open">Source</button><a href="/legacy/">Legacy</a
-        ><button class="primary" id="new-open">New study</button>
+        <button id="history-open">Past tests</button
+        ><button id="source-open">About the data</button><a href="/legacy/">First version</a
+        ><button class="primary" id="new-open">New test</button>
       </nav>
     </header>
     <main>
       <section class="study-heading" aria-labelledby="study-title">
         <div>
-          <p class="eyebrow" id="suite-label">X25519 · HKDF-SHA256</p>
-          <h1 id="study-title">No study selected</h1>
+          <p class="eyebrow" id="suite-label">Two libraries, one lock</p>
+          <h1 id="study-title">Nothing picked</h1>
         </div>
         <div class="study-state">
           <span id="study-status">Ready</span><span id="attempt-label"></span
-          ><a id="download" hidden>Export study</a
-          ><button id="cancel" hidden>Cancel study</button>
+          ><a id="download" hidden>Download</a
+          ><button id="cancel" hidden>Stop</button>
         </div>
       </section>
       <p id="notice" role="status" aria-live="polite"></p>
       <section id="empty" class="empty">
-        <p>Compare Rust and Go against the finalized CFRG vectors.</p>
-        <button class="primary" id="empty-new">Create a study</button>
+        <p>Lock messages in Rust, open them in Go, and the other way round.</p>
+        <button class="primary" id="empty-new">Start a test</button>
         <p class="secondary">
-          Eight selected vectors. 257 messages per vector. Public test keys
-          only.
+          There are eight sets of official test messages, with 257 in each.
         </p>
       </section>
       <section id="workbench" hidden>
@@ -44,28 +43,28 @@
           ><span id="context-source"></span><span id="context-scenario"></span>
         </div>
         <div class="direction-line">
-          <div role="group" aria-label="Interoperability direction">
+          <div role="group" aria-label="Who sends">
             <button data-direction="0" aria-pressed="true">
-              Rust sends · Go opens</button
+              Rust sends, Go opens</button
             ><button data-direction="1" aria-pressed="false">
-              Go sends · Rust opens
+              Go sends, Rust opens
             </button>
           </div>
-          <button id="setup-open">Inspect setup</button>
+          <button id="setup-open">See the keys</button>
         </div>
-        <section class="protocol" aria-label="Selected delivery">
+        <section class="protocol" aria-label="The message you picked">
           <div class="endpoint sender">
-            <p class="eyebrow">Sender</p>
+            <p class="eyebrow">Locks it</p>
             <h2 id="sender-name"></h2>
             <p id="sender-library" class="mono secondary"></p>
             <div class="endpoint-rule"></div>
             <dl>
               <div>
-                <dt>Source message</dt>
+                <dt>Message</dt>
                 <dd id="message-index"></dd>
               </div>
               <div>
-                <dt>Encapsulation</dt>
+                <dt>Sent along with it</dt>
                 <dd>32 bytes</dd>
               </div>
             </dl>
@@ -79,42 +78,42 @@
             <p id="mutation-label"></p>
             <div id="nonce" class="nonce mono"></div>
             <p class="secondary">
-              Reference nonce at the receiver’s expected index
+              The number mixed into this message
             </p>
           </div>
           <div class="endpoint receiver">
-            <p class="eyebrow">Receiver</p>
+            <p class="eyebrow">Opens it</p>
             <h2 id="receiver-name"></h2>
             <p id="receiver-library" class="mono secondary"></p>
             <div class="endpoint-rule"></div>
             <dl>
               <div>
-                <dt>Successful opens</dt>
+                <dt>Opened so far</dt>
                 <dd id="receiver-sequence"></dd>
               </div>
               <div>
-                <dt>Plaintext returned</dt>
+                <dt>What it got</dt>
                 <dd id="plaintext-state"></dd>
               </div>
             </dl>
             <p id="receiver-check" class="check-text"></p>
           </div>
         </section>
-        <section class="delivery-sequence" aria-label="Delivery sequence">
+        <section class="delivery-sequence" aria-label="Every message">
           <div class="section-line">
-            <h2>Delivery sequence</h2>
+            <h2>Every message</h2>
             <p id="sequence-summary"></p>
           </div>
           <div
             id="overview"
             class="overview"
             role="img"
-            aria-label="Authentication outcomes across the delivery sequence"
+            aria-label="Which messages opened"
           ></div>
           <div class="cursor-controls">
             <button id="previous">Previous</button
             ><label for="cursor"
-              >Selected delivery <output id="cursor-label">0</output></label
+              >Message <output id="cursor-label">0</output></label
             ><input
               type="range"
               id="cursor"
@@ -122,35 +121,35 @@
               max="256"
               value="0"
             /><button id="next">Next</button
-            ><button id="first-failure">First rejection</button>
+            ><button id="first-failure">First one that failed</button>
           </div>
         </section>
         <section class="byte-section" aria-labelledby="byte-title">
           <div class="section-line">
-            <h2 id="byte-title">Wire bytes</h2>
+            <h2 id="byte-title">The locked message</h2>
             <div class="byte-legend">
-              <span>Unchanged</span><span class="changed">Modified</span
-              ><span class="tag">Authentication tag</span>
+              <span>Unchanged</span><span class="changed">Changed</span
+              ><span class="tag">The seal</span>
             </div>
           </div>
           <div class="byte-panels">
             <div>
-              <h3>Transmitted bytes <span id="cipher-length"></span></h3>
+              <h3>What arrived <span id="cipher-length"></span></h3>
               <div id="cipher-bytes" class="bytes"></div>
             </div>
             <div>
-              <h3>Published reference</h3>
+              <h3>What it should be</h3>
               <div id="reference-bytes" class="bytes"></div>
             </div>
           </div>
           <div class="payloads">
             <div>
-              <h3>Additional authenticated data</h3>
+              <h3>Written on the outside</h3>
               <p id="aad-text" class="mono"></p>
               <code id="aad-hex"></code>
             </div>
             <div>
-              <h3>Receiver output</h3>
+              <h3>What’s inside</h3>
               <p id="plaintext-text" class="mono"></p>
               <code id="plaintext-hex"></code>
             </div>
@@ -158,9 +157,9 @@
         </section>
         <section class="evidence-section">
           <div class="section-line">
-            <h2>Execution record</h2>
+            <h2>What ran</h2>
             <button id="evidence-toggle" aria-expanded="false">
-              Show checks
+              Show it
             </button>
           </div>
           <div id="execution-detail" hidden>
@@ -172,64 +171,63 @@
       </section>
     </main>
     <footer>
-      <p>Maintained libraries · Rust hpke 0.15.2 / Go CIRCL 1.6.5</p>
+      <p>Rust hpke 0.15.2 and Go CIRCL 1.6.5</p>
       <p>
-        Selected-profile evidence. No production-security or full-conformance
-        claim.
+        Every key here is a public test key. Don’t use them for anything real.
       </p>
     </footer>
 
     <dialog id="new-dialog" aria-labelledby="new-title">
       <form id="new-form">
         <div class="dialog-top">
-          <h2 id="new-title">New study</h2>
+          <h2 id="new-title">New test</h2>
           <button type="button" data-close>Close</button>
         </div>
         <fieldset id="new-fields">
           <label
-            >Study name<input
+            >Name<input
               name="title"
               required
               maxlength="80"
-              value="Authenticated delivery"
+              value="A changed seal"
           /></label>
           <div class="form-pair">
             <label
-              >Mode<select name="mode">
-                <option value="0">Base</option>
-                <option value="1">PSK</option>
-                <option value="2">Auth</option>
-                <option value="3" selected>AuthPSK</option>
+              >What’s in the lock<select name="mode">
+                <option value="0">Just the reader’s key</option>
+                <option value="1">A shared password too</option>
+                <option value="2">The sender’s key too</option>
+                <option value="3" selected>All three</option>
               </select></label
             ><label
-              >AEAD<select name="aead">
+              >Cipher<select name="aead">
                 <option value="1">AES-128-GCM</option>
                 <option value="3">ChaCha20-Poly1305</option>
               </select></label
             >
           </div>
           <label
-            >Delivery exercise<select name="scenario">
-              <option value="clean">Unmodified sequence</option>
+            >What goes wrong<select name="scenario">
+              <option value="clean">Nothing</option>
               <option value="altered-tag" selected>
-                Altered tag, then original retry
+                The seal gets changed
               </option>
               <option value="altered-aad">
-                Altered AAD, then original retry
+                The outside gets changed
               </option>
-              <option value="out-of-order">Next message delivered early</option>
+              <option value="out-of-order">A message arrives early</option>
               <option value="same-context-replay">
-                Replay after a successful open
+                The same one arrives twice
               </option>
-              <option value="wrong-info">Wrong setup info</option>
-              <option value="wrong-psk">Wrong preshared key</option>
-              <option value="wrong-sender">Wrong sender public key</option>
+              <option value="wrong-info">They don’t agree on what it’s for</option>
+              <option value="wrong-psk">Wrong shared password</option>
+              <option value="wrong-sender">It’s from someone else</option>
               <option value="truncated-encapsulation">
-                31-byte encapsulation
+                A piece is missing
               </option>
             </select></label
           ><label
-            >Mutation index (0–255)<input
+            >Which message (0 to 255)<input
               name="position"
               type="number"
               min="0"
@@ -239,35 +237,34 @@
               required
           /></label>
           <p class="secondary">
-            Both directions run. Sender outputs are checked against every
-            published ciphertext and exporter. Exercises change receiver
-            delivery only.
+            Both directions run. Everything that’s sent has to match the official
+            answers exactly.
           </p>
           <p class="fixture-note">
-            All keys, messages and entropy are published test fixtures.
+            All the keys and messages are public test data.
           </p>
-          <button class="primary" type="submit">Run study</button>
+          <button class="primary" type="submit">Run it</button>
         </fieldset>
         <p id="form-error" role="alert"></p>
       </form>
     </dialog>
     <dialog id="history-dialog" aria-labelledby="history-title">
       <div class="dialog-top">
-        <h2 id="history-title">Study history</h2>
+        <h2 id="history-title">Past tests</h2>
         <button data-close>Close</button>
       </div>
       <div id="history-list"></div>
     </dialog>
     <dialog id="source-dialog" aria-labelledby="source-title">
       <div class="dialog-top">
-        <h2 id="source-title">Source & scope</h2>
+        <h2 id="source-title">About the data</h2>
         <button data-close>Close</button>
       </div>
       <div id="source-content"></div>
     </dialog>
     <dialog id="setup-dialog" aria-labelledby="setup-title">
       <div class="dialog-top">
-        <h2 id="setup-title">Setup bytes</h2>
+        <h2 id="setup-title">The keys</h2>
         <button data-close>Close</button>
       </div>
       <div id="setup-content"></div>

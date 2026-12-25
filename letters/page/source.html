@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you mess with the mail?</title>
+<style>
+@font-face{font-family:Show;src:url(data:font/woff2;base64,@@SHOW@@) format("woff2")}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@TEXT@@) format("woff2");font-weight:500}
+@font-face{font-family:Text;src:url(data:font/woff2;base64,@@BOLD@@) format("woff2");font-weight:800}
+@font-face{font-family:Hand;src:url(data:font/woff2;base64,@@HAND@@) format("woff2");font-weight:400 700}
+:root{--ink:#241a12;--desk:#17523c;--deep:#0d3a2a;--gold:#e5b94e;--wax:#b0182b;--paper:#fffaf0;--kraft:#e9c994}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:#fff;font:500 1.24rem/1.42 Text,sans-serif}
+h1,h2,h3{font-family:Show,serif;font-weight:400;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(3rem,8vw,7.2rem);color:var(--gold);letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,3vw,2.5rem);color:var(--gold)}
+p{margin:0;max-width:60ch}
+b{font-weight:800}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.in{max-width:1360px;margin:auto;padding:0 clamp(16px,4vw,52px)}
+header .in{padding-top:clamp(26px,4vw,48px);padding-bottom:22px;display:grid;gap:14px}
+header p{font-size:1.42rem}
+.tables{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+.tables>section{display:grid;gap:14px;align-content:start;min-width:0}
+.sheet{background:var(--paper);color:var(--ink);padding:18px 20px;box-shadow:0 5px 0 var(--deep);display:grid;gap:12px}
+.sheet h3{font-size:1.4rem}
+textarea,input[type=text]{width:100%;border:0;border-bottom:2px solid #b9a988;background:none;color:var(--ink);font:600 1.75rem/1.3 Hand,cursive;padding:4px 2px;resize:vertical}
+textarea{min-height:104px;background:repeating-linear-gradient(transparent 0 35px,#d9cbb0 35px 36px);background-attachment:local;line-height:36px;border:0}
+label{display:grid;gap:3px}
+.push{border:0;background:var(--wax);color:#fff;font-weight:800;padding:12px 20px;border-radius:30px;font-size:1.24rem}
+.push:hover{background:#7d0d1c}
+.check{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start}
+.check input{width:25px;height:25px;accent-color:var(--wax);margin:3px 0 0}
+#bag{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px}
+#bag button{border:0;background:none;padding:0;position:relative}
+#bag svg{display:block;width:100%;filter:drop-shadow(0 4px 0 var(--deep))}
+#bag [aria-pressed=true] svg{outline:4px solid var(--gold);outline-offset:3px}
+#bag small{display:block;margin-top:9px;font-size:1.08rem;text-align:center;line-height:1.15}
+.tricks{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tricks button{background:var(--paper);color:var(--ink);border:0;padding:11px 14px;text-align:left;font-weight:800;line-height:1.15;box-shadow:0 4px 0 var(--deep)}
+.tricks button:hover:not(:disabled){background:var(--gold)}
+.tricks button:disabled{opacity:.45;cursor:default}
+.tricks .send{background:var(--gold)}
+.bytes{font:500 1.02rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;max-height:150px;overflow:auto}
+.bytes mark{background:#ffb8b0;color:inherit}
+#table{display:grid;gap:14px}
+.got{background:var(--paper);color:var(--ink);padding:15px 18px;box-shadow:0 5px 0 var(--deep);display:grid;gap:6px;border-left:12px solid #3f8f4f}
+.got.no{border-left-color:var(--wax)}
+.got q{font:600 1.75rem/1.2 Hand,cursive;quotes:none}
+.got.trick{border-left-color:#d98200}
+.empty{border:3px dashed #5f9a82;padding:20px;text-align:center}
+.goals{background:var(--deep);margin-top:46px;padding:42px 0 48px}
+#goals{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px 34px}
+#goals li{display:grid;grid-template-columns:34px 1fr;gap:12px}
+#goals i{width:32px;height:32px;border:3px solid var(--gold);border-radius:50%;display:grid;place-items:center;font-style:normal;color:var(--deep);font-weight:800}
+#goals .did i{background:var(--gold)}
+#goals p{font-size:1.16rem}
+.how{padding-top:46px;padding-bottom:58px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px 56px;align-items:start}
+.how ol{margin:16px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:16px}
+.how ol li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px}
+.how ol li::before{content:counter(s);font:400 2.6rem/1 Show,serif;color:var(--gold)}
+.how code{display:block;background:var(--deep);padding:8px 12px;font:500 1rem/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;margin-top:7px}
+.how code b{color:var(--gold)}
+summary{cursor:pointer;font-weight:800;font-size:1.34rem}
+details ul{padding-left:22px;display:grid;gap:8px;margin:10px 0 0}
+a{color:var(--gold)}
+@media(max-width:1060px){.tables{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tables>section:last-child{grid-column:1/-1}.how{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.tables{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header><div class="in"><h1>Can you mess with the mail?</h1>
+<p>Ana’s writing to Ben, and every letter goes through your hands. Open it, change it, copy it, fake it. See what gets past him.</p></div></header>
+<main>
+<div class="in tables">
+<section><h2>Ana’s desk</h2><div class="sheet"><label>Her letter<textarea id="letter" maxlength="240"></textarea></label><label>On the front<input type="text" id="front" maxlength="40"></label><button class="push" id="seal">Seal it</button><label class="check"><input type="checkbox" id="sign"><span>Ana locks it with her own key too, and Ben checks for that. <span id="signsays"></span></span></label></div></section>
+<section><h2>Your mailbag</h2><div id="bag"></div><div class="tricks" id="tricks"></div><div class="sheet" id="look"></div></section>
+<section><h2>Who got what</h2><div id="table" aria-live="polite"></div></section>
+</div>
+<section class="goals"><div class="in"><h2>Things to try</h2><ul id="goals"></ul></div></section>
+<section class="in how"><div><h2>How the lock works</h2><p>These are the real numbers for the letters above.</p><ol id="steps"></ol></div>
+<div><details open><summary>Good to know</summary><ul>
+<li>This is hybrid public key encryption, or HPKE, a published standard (RFC 9180). It’s used for things like group chats and hiding which website you’re visiting.</li>
+<li>The page really does it. All 514 official test messages for these two ways of writing come out exactly right.</li>
+<li>You could still see who’s writing to whom, when, and how long each letter is. Hiding that takes something else.</li>
+<li>If someone gets Ben’s own key, they can open every letter sent to him this way, even old ones.</li>
+<li>It’s here to show how it works. Don’t use this page for real secrets.</li></ul></details></div></section>
+</main>
+<script>
+@@CODE@@
+</script>
+</html>

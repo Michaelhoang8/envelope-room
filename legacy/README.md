@@ -4,8 +4,6 @@ This is the preserved original AES/PBKDF2 project. Commands below run from this 
 
 A local file-encryption workbench using WebCrypto AES-256-GCM and PBKDF2-HMAC-SHA-256. Seal binary files, inspect the format boundary, reject altered envelopes, and recover bytes only after authentication succeeds.
 
-![Verified recovery](docs/workbench.png)
-
 ## Run
 
 ```sh
@@ -48,7 +46,7 @@ The visible header reveals file length and cryptographic parameters. Offline gue
 
 The browser and page code must be trusted. A compromised device, malicious extension, modified source, or keylogger can capture files and passphrases. Downloaded plaintext remains unencrypted on disk. Clearing the workspace overwrites held byte arrays where possible and drops references; JavaScript cannot guarantee memory erasure of strings, runtime copies, or browser/download buffers. Keys are non-extractable through the WebCrypto API but are not isolated from compromised page logic.
 
-The Python server binds to loopback, checks Host headers, and exposes only an asset allowlist. Its CSP blocks network connections and external scripts. The app remains a portfolio implementation rather than an audited vault product.
+The Python server binds to loopback, checks Host headers, and exposes only an asset allowlist. Its CSP blocks network connections and external scripts. The app is for learning. It hasn’t had a security review.
 
 ## Verification
 

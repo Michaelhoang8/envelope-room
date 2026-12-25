@@ -1,7 +1,24 @@
+@font-face {
+  font-family: "Fell";
+  src: url("/fonts/Fell.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/fonts/Alegreya.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("/fonts/AlegreyaBold.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
 :root {
-  font-family: Syne, sans-serif;
-  color: #4a453d;
-  background: #f8f6f0;
+  font-family: "Alegreya Sans", sans-serif;
+  color: #f1e6cd;
+  background: #241a12;
   font-synthesis: none;
 }
 * {
@@ -15,13 +32,13 @@ header {
   align-items: center;
   justify-content: space-between;
   padding: 25px 5%;
-  border-bottom: 1px solid #ded9cf;
-  background: #fffefa;
+  border-bottom: 1px solid #241a12;
+  background: #241a12;
 }
 h1 {
   font-size: 25px;
   font-weight: 500;
-  letter-spacing: -1px;
+  letter-spacing: 0;
   margin: 0;
 }
 main {
@@ -34,20 +51,20 @@ input {
   font: inherit;
 }
 button {
-  border: 1px solid #cfc5b4;
-  background: #fffdf7;
-  color: #7c6c51;
+  border: 1px solid #5a4a38;
+  background: #241a12;
+  color: #b9a988;
   border-radius: 5px;
   padding: 11px 15px;
-  font-size: 12px;
+  font-size: 16px;
   cursor: pointer;
   transition:
     background 0.2s,
     border-color 0.2s;
 }
 button:hover {
-  background: #efe8d9;
-  border-color: #b19d78;
+  background: #241a12;
+  border-color: #8a4b00;
 }
 button:disabled {
   opacity: 0.4;
@@ -57,19 +74,19 @@ button:disabled {
   display: flex;
   gap: 0;
   padding: 28px 0 0;
-  border-bottom: 1px solid #d8d0c1;
+  border-bottom: 1px solid #5a4a38;
 }
 .tabs button {
   border: 0;
   border-bottom: 2px solid transparent;
   border-radius: 0;
   background: none;
-  color: #a1957e;
+  color: #8a4b00;
   padding: 14px 22px;
 }
 .tabs button[aria-pressed="true"] {
-  color: #584f3c;
-  border-bottom-color: #9e895e;
+  color: #b9a988;
+  border-bottom-color: #b9a988;
 }
 .workspace {
   display: grid;
@@ -78,9 +95,9 @@ button:disabled {
   margin: 35px 0 45px;
 }
 .file-card {
-  border: 1px dashed #cfc2a8;
+  border: 1px dashed #8a4b00;
   padding: 27px;
-  background: #fffdf6;
+  background: #241a12;
   border-radius: 8px;
   position: relative;
 }
@@ -89,29 +106,29 @@ button:disabled {
   display: block;
   width: 26px;
   height: 33px;
-  border: 1px solid #c3b28d;
+  border: 1px solid #8a4b00;
   border-radius: 3px;
-  background: linear-gradient(135deg, transparent 0 65%, #e9ddc4 66%) top
+  background: linear-gradient(135deg, transparent 0 65%, #8a4b00 66%) top
     right/9px 9px no-repeat;
   margin-bottom: 23px;
 }
 .eyebrow {
-  font-size: 9px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: #a8987a;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8a4b00;
   margin: 0 0 12px;
 }
 .file-card h2 {
   font-size: 22px;
   font-weight: 500;
-  letter-spacing: -0.6px;
+  letter-spacing: 0;
   overflow-wrap: anywhere;
   margin: 0 0 12px;
 }
 .file-card p:not(.eyebrow) {
-  font-size: 11px;
-  color: #ad9a76;
+  font-size: 16px;
+  color: #8a4b00;
   line-height: 1.7;
 }
 .file-card > div {
@@ -121,50 +138,50 @@ button:disabled {
   margin-top: 24px;
 }
 .file-card button {
-  font-size: 11px;
+  font-size: 16px;
 }
 label {
   display: block;
-  font-size: 11px;
-  color: #9a8764;
+  font-size: 16px;
+  color: #b9a988;
   margin-top: 23px;
 }
 input {
   display: block;
   width: 100%;
   padding: 13px;
-  border: 1px solid #d3c7af;
+  border: 1px solid #8a4b00;
   border-radius: 5px;
-  background: #fffef9;
-  color: #5c4c31;
+  background: #241a12;
+  color: #b9a988;
   margin-top: 9px;
 }
 #password-note {
-  font-size: 10px;
+  font-size: 16px;
   line-height: 1.8;
-  color: #ab9a7a;
+  color: #8a4b00;
   margin: 15px 0;
 }
 #execute {
-  background: #59513f;
-  color: #fffdf4;
-  border-color: #59513f;
+  background: #b9a988;
+  color: #241a12;
+  border-color: #b9a988;
   width: 100%;
   padding: 14px;
   margin-top: 9px;
 }
 #execute:hover {
-  background: #73664b;
+  background: #b9a988;
 }
 #message {
-  font-size: 11px;
+  font-size: 16px;
   line-height: 1.8;
-  color: #8a947a;
+  color: #5a4a38;
   min-height: 40px;
   margin-top: 18px;
 }
 .error {
-  color: #af6551 !important;
+  color: #b0182b !important;
 }
 aside {
   min-width: 0;
@@ -176,18 +193,18 @@ aside {
   align-items: center;
   justify-content: center;
   perspective: 900px;
-  background: radial-gradient(ellipse at center, #eae4d6 0%, transparent 65%);
+  background: radial-gradient(ellipse at center, #241a12 0%, transparent 65%);
 }
 .envelope-art {
   position: relative;
   width: 260px;
   height: 160px;
-  background: #e2d8c0;
-  border: 1px solid #c4b795;
+  background: #8a4b00;
+  border: 1px solid #8a4b00;
   border-radius: 4px;
   box-shadow:
-    0 20px 35px #71633c26,
-    0 3px 6px #71633c15;
+    0 20px 35px #b9a98826,
+    0 3px 6px #b9a98815;
   transform: rotate(-5deg);
   transition:
     transform 0.65s ease,
@@ -202,18 +219,18 @@ aside {
   height: 130px;
   background: repeating-linear-gradient(
     0deg,
-    #fffef8 0 18px,
-    #ece5d8 18px 19px
+    #241a12 0 18px,
+    #241a12 18px 19px
   );
-  border: 10px solid #fffef8;
-  box-shadow: 0 0 4px #86744c18;
+  border: 10px solid #241a12;
+  box-shadow: 0 0 4px #b9a98818;
   transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
   z-index: 1;
 }
 .face {
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, #e3d8bf, #f0e8d6);
+  background: linear-gradient(145deg, #8a4b00, #241a12);
   clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
   z-index: 3;
   border-radius: 3px;
@@ -222,7 +239,7 @@ aside {
   position: absolute;
   inset: 0 0 auto;
   height: 90px;
-  background: linear-gradient(160deg, #f7f1e4, #ded0b1);
+  background: linear-gradient(160deg, #241a12, #8a4b00);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top;
   transition: transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -234,10 +251,10 @@ aside {
   right: 20px;
   z-index: 5;
   font:
-    9px Consolas,
+    16px Consolas,
     monospace;
-  letter-spacing: 1.3px;
-  color: #aa966c;
+  letter-spacing: 0;
+  color: #8a4b00;
 }
 .seal-mark {
   position: absolute;
@@ -246,10 +263,10 @@ aside {
   top: 75px;
   left: calc(50% - 13px);
   border-radius: 50%;
-  background: #99885e;
+  background: #b9a988;
   box-shadow:
-    inset 0 0 0 4px #b8a67e,
-    0 2px 5px #6b583322;
+    inset 0 0 0 4px #8a4b00,
+    0 2px 5px #b9a98822;
   z-index: 6;
   opacity: 0;
   transform: scale(0.5);
@@ -279,12 +296,12 @@ aside {
 }
 #seal-state {
   text-align: center;
-  color: #a18d67;
-  font-size: 11px;
+  color: #8a4b00;
+  font-size: 16px;
   margin: 10px 0 32px;
 }
 #seal-state.verified {
-  color: #768c70;
+  color: #b9a988;
 }
 #seal-state.verified::before {
   content: "";
@@ -292,23 +309,23 @@ aside {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #91a687;
+  background: #5a4a38;
   margin-right: 8px;
 }
 #metadata {
-  font-size: 11px;
+  font-size: 16px;
   line-height: 1.9;
-  color: #998565;
+  color: #b9a988;
 }
 #metadata p {
   overflow-wrap: anywhere;
   padding: 10px 0;
   margin: 0;
-  border-bottom: 1px solid #e1d8c7;
+  border-bottom: 1px solid #241a12;
 }
 #metadata code {
   font:
-    9px/1.8 Consolas,
+    16px/1.8 Consolas,
     monospace;
 }
 .downloads {
@@ -317,24 +334,24 @@ aside {
   margin-top: 24px;
 }
 .downloads button {
-  font-size: 11px;
+  font-size: 16px;
 }
 details {
   padding: 23px 0;
-  border-top: 1px solid #ddd4c3;
+  border-top: 1px solid #5a4a38;
 }
 summary {
-  font-size: 13px;
+  font-size: 16px;
   cursor: pointer;
 }
 details p {
   max-width: 900px;
-  font-size: 12px;
+  font-size: 16px;
   line-height: 1.9;
-  color: #9a8a6d;
+  color: #8a4b00;
 }
 :focus-visible {
-  outline: 2px solid #b19a68;
+  outline: 2px solid #8a4b00;
   outline-offset: 3px;
 }
 [hidden] {
@@ -343,8 +360,8 @@ details p {
 @keyframes processing {
   50% {
     box-shadow:
-      0 20px 45px #a18b4c40,
-      0 3px 6px #71633c15;
+      0 20px 45px #b9a98840,
+      0 3px 6px #b9a98815;
   }
 }
 @media (max-width: 750px) {
@@ -356,7 +373,7 @@ details p {
     height: 245px;
   }
   .workspace aside {
-    border-top: 1px solid #dcd3c1;
+    border-top: 1px solid #5a4a38;
     padding-top: 25px;
   }
   .file-card {
@@ -369,10 +386,10 @@ details p {
     font-size: 22px;
   }
   header button {
-    font-size: 10px;
+    font-size: 16px;
   }
   .tabs button {
-    font-size: 12px;
+    font-size: 16px;
     padding: 14px 18px;
   }
   .envelope-art {
@@ -399,121 +416,109 @@ details p {
 }
 
 /* Shared local typefaces and dark presentation; legacy cryptographic engine unchanged. */
-@font-face {
-  font-family: Syne;
-  src: url("/fonts/Syne.ttf");
-  font-weight: 400 800;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Victor Mono";
-  src: url("/fonts/VictorMono.ttf");
-  font-weight: 100 700;
-  font-display: swap;
-}
 :root {
-  color-scheme: dark;
-  color: #e9eef9;
-  background: #0b101d;
-  font-size: 16px;
+  color-scheme: light;
+  color: #241a12;
+  background: #fffaf0;
+  font-size: 18.5px;
 }
 header {
-  background: #101827;
-  border-color: #2c3750;
+  background: #fffaf0;
+  border-color: #f1e6cd;
 }
 button {
-  font-size: 14px;
-  color: #b9caeb;
-  background: #151f32;
-  border-color: #425471;
+  font-size: 16.8px;
+  color: #17523c;
+  background: #fffaf0;
+  border-color: #b9a988;
 }
 button:hover {
-  background: #203352;
-  border-color: #92b3ff;
+  background: #f1e6cd;
+  border-color: #17523c;
 }
 .tabs {
-  border-color: #2c3750;
+  border-color: #f1e6cd;
 }
 .tabs button {
-  color: #9aa8c0;
+  color: #17523c;
 }
 .tabs button[aria-pressed="true"] {
-  color: #e9eef9;
-  border-color: #92b3ff;
+  color: #241a12;
+  border-color: #17523c;
 }
 .file-card {
-  background: #101827;
-  border-color: #425471;
+  background: #fffaf0;
+  border-color: #b9a988;
 }
 .eyebrow {
-  color: #9aa8c0;
-  font-size: 12px;
+  color: #17523c;
+  font-size: 16px;
 }
 .file-card p:not(.eyebrow),
 #password-note,
 label,
 #message {
-  font-size: 14px;
-  color: #b0bdd3;
+  font-size: 16.8px;
+  color: #17523c;
 }
 .file-card button {
-  font-size: 14px;
+  font-size: 16.8px;
 }
 input {
-  background: #0b101d;
-  color: #e9eef9;
-  border-color: #425471;
+  background: #fffaf0;
+  color: #241a12;
+  border-color: #b9a988;
 }
 #execute {
-  background: #92b3ff;
-  color: #101827;
-  border-color: #92b3ff;
+  background: #17523c;
+  color: #fffaf0;
+  border-color: #17523c;
 }
 #execute:hover {
-  background: #afc7ff;
+  background: #17523c;
 }
 .error {
-  color: #ff9c8c !important;
+  color: #b0182b !important;
 }
 .artifact-stage {
-  background: radial-gradient(ellipse at center, #203352 0%, transparent 65%);
+  background: radial-gradient(ellipse at center, #f1e6cd 0%, transparent 65%);
 }
 .envelope-art {
-  background: #2a3f64;
-  border-color: #657ca5;
+  background: #b9a988;
+  border-color: #17523c;
 }
 .paper {
   background: repeating-linear-gradient(
     0deg,
-    #263652 0 18px,
-    #425471 18px 19px
+    #f1e6cd 0 18px,
+    #b9a988 18px 19px
   );
-  border-color: #263652;
+  border-color: #f1e6cd;
 }
 .face {
-  background: linear-gradient(145deg, #293e63, #3b5684);
+  background: linear-gradient(145deg, #b9a988, #b9a988);
 }
 .flap {
-  background: linear-gradient(160deg, #5a75a2, #2d4267);
+  background: linear-gradient(160deg, #b9a988, #b9a988);
 }
 .envelope-art > span {
-  font-family: "Victor Mono", monospace;
-  color: #ccdafa;
-  font-size: 12px;
+  font-family: ui-monospace, Consolas, monospace;
+  color: #17523c;
+  font-size: 16px;
 }
 .seal-mark {
-  background: #92b3ff;
+  background: #17523c;
 }
 summary,
 details,
 .meta,
 .metadata,
 .receipt {
-  color: #bdc8db;
+  color: #5a4a38;
 }
 code,
 pre {
-  font-family: "Victor Mono", monospace;
+  font-family: ui-monospace, Consolas, monospace;
   overflow-wrap: anywhere;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -521,4 +526,7 @@ pre {
     transition: none !important;
     animation: none !important;
   }
+}
+body {
+  background: #fffaf0;
 }

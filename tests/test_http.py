@@ -117,7 +117,7 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(body, b"")
         self.assertEqual(head["Content-Length"], headers["Content-Length"])
         self.assertIn(b"/legacy/worker.js", self.call("GET", "/legacy/app.js")[2])
-        self.assertEqual(self.call("GET", "/fonts/Syne.ttf")[0], 200)
+        self.assertEqual(self.call("GET", "/fonts/Alegreya.woff2")[0], 200)
 
 
 if __name__ == "__main__":

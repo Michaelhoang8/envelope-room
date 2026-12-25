@@ -54,33 +54,33 @@ try:
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(base)
-        page.get_by_role("button", name="New study", exact=True).click()
-        dialog = page.get_by_role("dialog", name="New study", exact=True)
+        page.get_by_role("button", name="New test", exact=True).click()
+        dialog = page.get_by_role("dialog", name="New test", exact=True)
         dialog.get_by_label("Study name", exact=True).fill(
             "Hosted / altered tag and retry"
         )
-        dialog.get_by_role("button", name="Run study", exact=True).click()
+        dialog.get_by_role("button", name="Run it", exact=True).click()
         expect(page.locator("#study-status")).to_have_text("completed", timeout=30000)
-        expect(page.locator("#wire-status")).to_have_text("Authentication failed")
-        expect(page.locator("#delivery-label")).to_have_text("Delivery 4 of 258")
+        expect(page.locator("#wire-status")).to_have_text("Didn’t open")
+        expect(page.locator("#delivery-label")).to_have_text("Message 4 of 258")
         expect(page.locator("#message-index")).to_have_text("4 of 257")
-        expect(page.locator("#plaintext-state")).to_have_text("None")
+        expect(page.locator("#plaintext-state")).to_have_text("Nothing")
         page.evaluate("document.fonts.ready")
         page.screenshot(path=str(OUT / "rejected.png"), full_page=True)
         page.get_by_role("button", name="Next", exact=True).click()
-        expect(page.locator("#wire-status")).to_have_text("Authenticated")
+        expect(page.locator("#wire-status")).to_have_text("Opened")
         expect(page.locator("#plaintext-text")).to_contain_text("Beauty is truth")
-        page.get_by_role("button", name="Go sends · Rust opens", exact=True).click()
+        page.get_by_role("button", name="Go sends, Rust opens", exact=True).click()
         expect(page.locator("#receiver-name")).to_have_text("Rust")
-        page.get_by_role("button", name="Inspect setup", exact=True).click()
+        page.get_by_role("button", name="See the keys", exact=True).click()
         expect(
-            page.get_by_role("dialog", name="Setup bytes", exact=True)
-        ).to_contain_text("Clamped form")
-        page.get_by_role("dialog", name="Setup bytes", exact=True).get_by_role(
+            page.get_by_role("dialog", name="The keys", exact=True)
+        ).to_contain_text("The same key, tidied")
+        page.get_by_role("dialog", name="The keys", exact=True).get_by_role(
             "button", name="Close", exact=True
         ).click()
         with page.expect_download() as download:
-            page.get_by_role("link", name="Export study", exact=True).click()
+            page.get_by_role("link", name="Download", exact=True).click()
         download.value.save_as(str(OUT / "study.json"))
         subprocess.run(
             [
@@ -94,14 +94,14 @@ try:
             check=True,
             timeout=30,
         )
-        page.get_by_role("button", name="Show checks", exact=True).click()
+        page.get_by_role("button", name="Show it", exact=True).click()
         expect(page.locator("#events")).to_contain_text("completed")
         page.screenshot(path=str(OUT / "recovered-message.png"), full_page=True)
-        page.get_by_role("button", name="Source", exact=True).click()
+        page.get_by_role("button", name="About the data", exact=True).click()
         expect(
-            page.get_by_role("dialog", name="Source & scope", exact=True)
-        ).to_contain_text("Eight of 128")
-        page.get_by_role("dialog", name="Source & scope", exact=True).get_by_role(
+            page.get_by_role("dialog", name="About the data", exact=True)
+        ).to_contain_text("8 of the 128")
+        page.get_by_role("dialog", name="About the data", exact=True).get_by_role(
             "button", name="Close", exact=True
         ).click()
         page.set_viewport_size({"width": 390, "height": 844})
@@ -132,12 +132,12 @@ try:
         selected = page.locator("#overview .selected").bounding_box()
         assert selected["x"] - 4 >= geometry["left"] - 0.5
         assert page.evaluate(
-            "document.fonts.check('16px Syne') && document.fonts.check('14px \"Victor Mono\"')"
+            "document.fonts.check('16px Fell') && document.fonts.check('16px \"Alegreya Sans\"')"
         )
         body = page.locator("body").inner_text()
         assert "Â" not in body and "â€™" not in body
         page.screenshot(path=str(OUT / "mobile.png"), full_page=True)
-        page.get_by_role("link", name="Legacy", exact=True).click()
+        page.get_by_role("link", name="First version", exact=True).click()
         expect(page.locator("#execute")).to_be_visible()
         assert not errors, errors
         (OUT / "result.json").write_text(
@@ -148,7 +148,7 @@ try:
                     "page_errors": errors,
                     "desktop": [1440, 1000],
                     "mobile": [390, 844],
-                    "actual_workflow": "Created native study, inspected rejection/retry, switched direction, checked erratum setup bytes, downloaded and independently verified report, inspected execution/source and dark legacy page",
+                    "actual_workflow": "Created native study, inspected rejection/retry, switched direction, checked erratum setup bytes, downloaded and independently verified report, inspected execution/source and the first version",
                     "recording": "Automated hosted Chromium workflow, not manual development history or real secret handling",
                 },
                 indent=2,

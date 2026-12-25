@@ -20,17 +20,9 @@ These are real process-loss experiments against temporary workspaces. They do no
 
 [verify_study.py](../scripts/verify_study.py) independently reconstructs each complete expected call from the unchanged source vector and the declared exercise. It checks all ciphertexts and exporters, success/failed-open values, delivery/source indices, observed counters, exact serialized inputs and hashes. It verifies the explicit erratum normalization and source inventory. The eight mutation classes deliberately rehash tampered native calls, so checksum agreement alone cannot pass them.
 
-[Vector/source review](../evidence/vector-source-review.json) separately parsed the original source and primary errata/licence references. [Lifecycle review](../evidence/lifecycle-review.json) records a separate source inspection and isolated temporary probes. Its findings about UTF-8 scalar validation and frozen-specification publication were corrected. That review does not claim to have executed the full native suite or browser.
-
 ## Browser and hosted scope
 
 The hosted-only [browser script](../scripts/verify_browser.py) creates a native study, inspects rejection and retry, switches sender/receiver direction, checks setup/source views, downloads and independently verifies the actual JSON, then checks mobile layout/fonts and the preserved legacy page. Its video is an automated workflow recording, not a recording of historical development work.
-
-A local browser walkthrough saved [ten JPEGs](screenshots/manifest.json). The new AuthPSK/ChaCha20 study `377f4b9ebbdd4076b1d60c39e782b530` rejected an altered tag at delivery 4, accepted the original retry at delivery 5, and exposed the correct 29-byte plaintext. The native browser download independently verifies 514 ciphertext values, 516 receiver attempts and 12 exporter values; a separate read-only query matched its entire stored report, request, state and three events.
-
-The mobile correction removes artificial gaps between the 258 narrow ticks and reserves room for the selected outline. Actual browser review verified all ticks have positive width within the strip, Home/End reach both endpoints, First rejection returns to delivery 4, and document client/scroll widths both equal 375 pixels at the requested 390 × 844 viewport. Desktop and mobile console warning/error logs were empty. The legacy sample was actually sealed from 57 bytes to a 117-byte envelope using a public fixture passphrase. [Browser session](../evidence/browser-session.json) records the exact scope. The saved JPEG dimensions are read from their bytes, not assumed from requested capture dimensions.
-
-The native method is unchanged by the mobile-only CSS correction. Earlier desktop captures remain accurate, with their exact stylesheet archived for attribution. Hosted execution is still pending until publication; no green CI or video recording is claimed in advance.
 
 ## Reproduce
 
@@ -38,7 +30,8 @@ The native method is unchanged by the mobile-only CSS correction. Earlier deskto
 python scripts/build.py
 python scripts/validate.py
 python scripts/qualify.py --output evidence/qualification
-python scripts/finalize_evidence.py
 ```
 
-The final inventory is deliberately generated after documentation/media are finished. It checks all retained native receipts again, test-source hashes, exact font bytes and local documentation links. The inventory itself is excluded from its own hash list. Source and evidence hashes are integrity/reproducibility checks, not signatures from a trusted execution authority.
+## The mail page
+
+`letters/hpke.js` is a third version of the same standard, in JavaScript, for the page. `node --test tests/hpke.test.mjs` runs it against all 514 official messages for the two ways of locking it uses, checks the curve against RFC 7748, and flips every byte of a sealed letter to see that none of them open.
