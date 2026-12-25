@@ -45,7 +45,7 @@
     {
       "name": "python",
       "command": [
-        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python.exe",
         "-m",
         "unittest",
         "discover",
@@ -75,7 +75,7 @@
     {
       "name": "legacy-http",
       "command": [
-        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python.exe",
         "-m",
         "unittest",
         "discover",
@@ -105,7 +105,7 @@
     {
       "name": "browser-script-syntax",
       "command": [
-        "C:\\Users\\monst\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "python.exe",
         "-m",
         "py_compile",
         "scripts/verify_browser.py"
