@@ -56,7 +56,7 @@ try:
         page.goto(base)
         page.get_by_role("button", name="New test", exact=True).click()
         dialog = page.get_by_role("dialog", name="New test", exact=True)
-        dialog.get_by_label("Study name", exact=True).fill(
+        dialog.get_by_label("Name", exact=True).fill(
             "Hosted / altered tag and retry"
         )
         dialog.get_by_role("button", name="Run it", exact=True).click()
